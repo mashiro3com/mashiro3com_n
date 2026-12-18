@@ -1,0 +1,36 @@
+---
+import { Image } from "astro:assets";
+import Heisei from "../../layouts/Heisei.astro";
+const ids = [
+  ["Discord", "mashiro3com"],
+  ["ツイッター", "mashiro3com"],
+  ["ミスキー", "@mashirovoc@s.mashiro3.com"],
+];
+---
+<Heisei title="よおこそ">
+  <div class="h-box">はじめまして。ここは、ましろ㌠のホームページです。平成38年もたのしくやりましょう！ゆっくりしていってね！</div>
+  <div class="h-title">
+    <h1>ましろ㌠の紹介</h1>
+    <p>― バーチャルネットアイドル ―</p>
+  </div>
+  <div class="h-note">未来へ戻りたい方は<a href="/">こちら</a></div>
+  <hr />
+  <section class="h-sec">
+    <h2>◇プロフィール◇</h2>
+    <div class="h-sec__body">
+      <p>●平成３８年１月２９日に「ましろ㌠」を開設しました！</p>
+      <p>●最近は、会計の勉強をしつつ、空いた時間でウェブサイトを作ったりしています。余裕ができたらニコニコ動画とかフラッシュ？も作ってみたいです！</p>
+      <div class="h-dots">
+        <h4>■連絡先一覧</h4>
+        <ul>
+          {ids.map(([l, v]) => <li>・{l}： <span class="h-id">{v}</span></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+  <div class="h-foot">
+    <img src="/banner/banner.webp" width="200" height="40" alt="バナー" />
+    <p>リンクフリー（無断＆直リンOK）</p>
+    <p>当サイト製の文章・画像の無断転載・改変その他大歓迎</p>
+  </div>
+</Heisei>

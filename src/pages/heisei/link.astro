@@ -1,0 +1,38 @@
+---
+import Heisei from "../../layouts/Heisei.astro";
+const links = [
+  { name: "ちゆ１２歳", url: "https://tiyu.to/", banner: "/banner/tiyu_bar.webp", desc: "尊敬するバーチャルネットアイドル様です。" },
+];
+const linkHtml = `<a href="https://mashiro3.com" target="_blank"><img src="https://mashiro3.com/banner/banner.webp" width="200" height="40" border="0" alt="ましろ㌠"></a>`;
+---
+<Heisei title="リンク同盟（駅）">
+  <h1 class="h-page-title">◇ リンク同盟（駅） ◇</h1>
+  <div class="h-info">
+    <h2>当サイトへのリンクについて</h2>
+    <div class="h-info__row">
+      <div class="h-info__banner">
+        <small>当サイトバナー</small>
+        <img src="/banner/banner.webp" width="200" height="40" alt="ましろ㌠バナー" />
+      </div>
+      <div>
+        <p>当サイトはリンクフリーです！報告不要ですが、ツイッターに一言くれると管理人が喜びます。<br />バナーはお持ち帰り推奨ですが、直リンクでも構いません。</p>
+        <p><b>サイト名：ましろ㌠<br />URL：https://mashiro3.com/</b></p>
+        <p>リンク用タグ：</p>
+        <textarea readonly aria-label="リンク用タグ">{linkHtml}</textarea>
+      </div>
+    </div>
+  </div>
+  <div class="h-sites">
+    <h2>お世話になっているサイト様</h2>
+    {links.map((s) => (
+      <div class="h-site">
+        <a href={s.url} target="_blank" rel="noreferrer noindex"><img src={s.banner} width="200" height="40" alt={s.name} /></a>
+        <div>
+          <a href={s.url} target="_blank" rel="noreferrer noindex">{s.name}</a>
+          <p>{s.desc}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+  <p class="h-back"><a href="/heisei/">[ トップに戻る ]</a></p>
+</Heisei>

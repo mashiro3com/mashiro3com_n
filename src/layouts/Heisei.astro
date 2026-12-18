@@ -1,0 +1,40 @@
+---
+import "../styles/heisei.css";
+import { avatar } from "../data/site";
+import { Image } from "astro:assets";
+interface Props { title: string; }
+const { title } = Astro.props;
+const canonical = new URL(Astro.url.pathname.replace(/index\.html$/, "").replace(/\.html$/, "") || "/", Astro.site).href.replace(/\/heisei$/, "/heisei/");
+---
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} / ましろ㌠</title>
+    <meta name="description" content="ましろ㌠の個人サイト（平成風）。" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.ico" />
+  </head>
+  <body class="h">
+    <div class="h-wrap">
+      <nav class="h-side" aria-label="メニュー">
+        <h2 class="h-side__title">ましろ㌠</h2>
+        <Image src={avatar} width={256} height={256} format="webp" alt="ましろ㌠のアバター" loading="eager" />
+        <h3>メニュー</h3>
+        <ul>
+          <li><a href="/heisei/">・トップページ</a></li>
+          <li><a href="/heisei/link">・リンク同盟（駅）</a></li>
+          <li><a href="/#links">・SNS（未来）</a></li>
+          <li><a href="/">・タイムマシン</a></li>
+        </ul>
+      </nav>
+      <div class="h-main">
+        <div class="h-marquee" aria-hidden="true">
+          <span>いらっしゃいませ！ここは「ましろ㌠」の個人サイトです。 相互リンク募集中！ 最終更新日：平成３８年１月２９日 感想はツイッターまでお願いします☆ミ</span>
+        </div>
+        <div class="h-body"><div class="h-col"><slot /></div></div>
+      </div>
+    </div>
+  </body>
+</html>

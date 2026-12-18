@@ -1,0 +1,73 @@
+---
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import token from "../assets/tokenIcon.jpeg";
+
+const CONTRACT = "0x03388aDf7856E0d5fe9E6fE10d4d91DbAe618790";
+const notices = [
+  ["非資産性の宣言：", "本トークン（MSR3）は、ましろ㌠のコミュニティにおける親愛や活動実績を示す「デジタル記念品（デジタル称号）」であり、日本国法律上の暗号資産および有価証券には該当しません。"],
+  ["経済的価値の不在：", "MSR3は恒久的に経済的価値を持たず、発行者は将来にわたっても、日本円を含む法定通貨や他の暗号資産との交換、または資産・役務の対価としての利用を一切保証・提供しません。"],
+  ["交換の禁止：", "利用者は、MSR3を金銭的な目的で第三者に転売、または換金する行為を行わないものとします。"],
+  ["自己責任の原則：", "実験的なデータであり、データの紛失やトラブルについて発行者は一切の法的責任を負いません。"],
+];
+---
+<Base current="web3" title="Web3" description="mashiro3.brave と ましろ㌠GO (MSR3) のご紹介。">
+  <div>
+    <div class="container">
+      <section class="w3__hero" aria-labelledby="t">
+        <div>
+          <h1 id="t">ましろ㌠ Web3</h1>
+          <p class="lead">Hello decentralised internet world!</p>
+          <div class="domain">
+            <code>mashiro3.brave</code>
+            <button class="btn btn--primary" type="button" data-copy="mashiro3.brave" data-label="ドメイン">コピー</button>
+            <a class="btn" href="https://ud.me/mashiro3.brave" target="_blank" rel="noopener noreferrer">Unstoppable Domains</a>
+          </div>
+        </div>
+        <div class="w3__coin stock">
+          <Image src={token} width={400} height={400} format="webp" quality={70} alt="MSR3 トークンのアイコン" loading="eager" />
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="sec" id="go">
+    <div class="container">
+      <div class="head">
+        <h2>ましろ㌠GO (MSR3)</h2>
+        <p class="lead">Polygon Network 上のデジタル記念品です。</p>
+      </div>
+      <dl class="figs">
+        <div class="fig stock"><dt>レート</dt><dd>1 MSR3 = 0 JPY</dd></div>
+        <div class="fig stock"><dt>発行量</dt><dd class="num">1,000,000</dd></div>
+        <div class="fig stock"><dt>ネットワーク</dt><dd>Polygon</dd></div>
+      </dl>
+      <div class="notice stock">
+        <h2>【MSR3トークンに関する重要事項説明】</h2>
+        <dl>
+          {notices.map(([k, v]) => (<><dt>{k}</dt><dd>{v}</dd></>))}
+        </dl>
+      </div>
+      <div class="contract">
+        <button class="btn btn--sm" type="button" data-copy={CONTRACT} data-label="Contract">Contract：{CONTRACT}</button>
+        <a class="btn btn--sm" href={`https://thirdweb.com/polygon/${CONTRACT}`} target="_blank" rel="noopener noreferrer">thirdweb で見る</a>
+        <a class="btn btn--sm" href="https://opensea.io/mashiro3" target="_blank" rel="noopener noreferrer">OpenSea</a>
+      </div>
+      <p class="label copy-status" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <script>
+    const status = document.querySelector<HTMLElement>(".copy-status");
+    document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((b) =>
+      b.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(b.dataset.copy ?? "");
+          if (status) status.textContent = `${b.dataset.label} をコピーしました`;
+        } catch {
+          if (status) status.textContent = "コピーできませんでした。手動でコピーしてください。";
+        }
+      }),
+    );
+  </script>
+</Base>
