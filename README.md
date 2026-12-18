@@ -1,5 +1,13 @@
 # mashiro3.com
 
+ましろ㌠の公式サイト。キャラクター、サービス、ソフトウェアの紹介と配布アーカイブ。
+
+**Astro · TypeScript · Bun**
+
+[公式サイト / Web](https://mashiro3.com/)
+
+---
+
 Astro 5 + bun の静的サイト（Cloudflare Pages 向け）。JS はテーマ切替・コピーボタン・キャラクター自動再生のみ。
 
 ```bash
