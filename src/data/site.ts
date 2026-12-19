@@ -39,7 +39,8 @@ const DISTRIBUTION = "https://distribution.mashiro3.com";
 
 export type ArchiveVersion = { version: string; date: string; size: string; href: string };
 // versions は新しい順。先頭が最新版で、2つ以上あるときは「ダウンロード」の右に▽が出て選べる。
-export type ArchiveItem = { name: string; platform: string; text: string; deprecated?: boolean; versions: ArchiveVersion[] };
+// deprecated = 非推奨 (ダウンロードはできる)。unpublished = 公開停止 (ダウンロードを出さない)。
+export type ArchiveItem = { name: string; platform: string; text: string; deprecated?: boolean; unpublished?: boolean; versions: ArchiveVersion[] };
 
 // 現在公開中の kawaiiplayer2 と、7z のパッケージは載せない。
 export const archive: ArchiveItem[] = [
@@ -69,7 +70,7 @@ export const archive: ArchiveItem[] = [
     ],
   },
   {
-    name: "mashiro3IMDL", platform: "Windows", text: "インターネット動画ダウンロードツール。",
+    name: "mashiro3IMDL", platform: "Windows", text: "インターネット動画ダウンロードツール。", unpublished: true,
     versions: [
       { version: "0.1.0", date: "2026-09-22", size: "74.3 MB", href: `${DISTRIBUTION}/mashiro3IMDL/0.1.0/mashiro3IMDL_0.1.0_x64-setup.exe` },
     ],
@@ -112,6 +113,7 @@ export const services: { name: string; kind: ServiceKind; href: string }[] = [
   { name: "kawaiiplayer2", kind: "Software", href: "https://kawaiiplayer2.mashiro3.com/" },
   { name: "kawaiicodeeditor", kind: "Software", href: "https://kawaiicodeeditor.mashiro3.com/" },
   { name: "Kawaii Sound Studio", kind: "Software", href: "https://kawaiisoundstudio.mashiro3.com/" },
+  { name: "m3imdl", kind: "Software", href: "https://m3imdl.mashiro3.com/" },
   { name: "Vocal Editor", kind: "Tools", href: "https://vocaledit.mashiro3.com/" },
   { name: "Nightcore Creator", kind: "Tools", href: "https://nightcore.mashiro3.com/" },
   { name: "ましろ㌠ドロー", kind: "Tools", href: "https://draw.mashiro3.com" },
