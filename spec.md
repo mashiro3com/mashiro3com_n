@@ -55,7 +55,7 @@
 ## 3. ページ別機能
 
 ### 3.1 `/` プロフィールページ（`ClientProfilePage.tsx`）
-- ガラス風カード（`glassmorphism`）にアバター（`https://github.com/mashirovoc.png`、ホバーで拡大）、名前「ましろ㌠」、肩書き「Game / Dev / Accounting」
+- ガラス風カード（`glassmorphism`）にアバター（`https://github.com/mashiro3com.png`、ホバーで拡大）、名前「ましろ㌠」、肩書き「Game / Dev / Accounting」
 - **メインリンク（2列グリッド、6個）**
   1. Services → `/service`
   2. Blog → `https://blog.mashiro3.com`
@@ -66,7 +66,7 @@
 - **Web3 セクション**（2ボタン）
   - 「About ましろ㌠GO (MSR3)」→ `/web3#go`（プライマリ色）
   - 「mashiro3.brave information」→ `/web3`
-- **Socials（3列、6個）**: Sharkey(`s.mashiro3.com/@mashirovoc`) / X(`@mashiro3com`) / Instagram(`mashiro3com`) / Steam(`mashirovoc`) / Twitch(`mashiro3com`) / GitHub(`mashirovoc`)
+- **Socials（3列、6個）**: Sharkey(`s.mashiro3.com/@mashirovoc`) / X(`@mashiro3com`) / Instagram(`mashiro3com`) / Steam(`mashirovoc`) / Twitch(`mashiro3com`) / GitHub(`mashiro3com`)
 - **IDs（クリックでコピー、3個）**: Discord `mashirovoc` / Riot `mashiro3#0000` / Email `me@mashiro3.com`
 - 外部リンクは `target=_blank`、`*.mashiro3.com` 以外は `rel="noopener noreferrer"`
 - 入場アニメーション（stagger、ボタンの hover:scale 1.05 / tap:scale 0.95）

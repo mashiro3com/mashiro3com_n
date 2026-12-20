@@ -127,7 +127,7 @@ export const socials = [
   { name: "Instagram", id: "mashiro3com", href: "https://instagram.com/mashiro3com" },
   { name: "Twitch", id: "mashiro3com", href: "https://www.twitch.tv/mashiro3com" },
   { name: "Steam", id: "mashirovoc", href: "https://steamcommunity.com/id/mashirovoc/" },
-  { name: "GitHub", id: "mashirovoc", href: "https://github.com/mashirovoc" },
+  { name: "GitHub", id: "mashiro3com", href: "https://github.com/mashiro3com" },
   { name: "Sharkey", id: "@mashirovoc", href: "https://s.mashiro3.com/@mashirovoc" },
 ];
 
