@@ -115,6 +115,7 @@ export const services: { name: string; kind: ServiceKind; href: string }[] = [
   { name: "Kawaii Sound Studio", kind: "Software", href: "https://kawaiisoundstudio.mashiro3.com/" },
   { name: "m3imdl", kind: "Software", href: "https://m3imdl.mashiro3.com/" },
   { name: "m3AMRS", kind: "Software", href: "https://m3amrs.mashiro3.com/" },
+  { name: "m3-mmd-engine", kind: "Software", href: "https://m3mmd.mashiro3.com/" },
   { name: "Vocal Editor", kind: "Tools", href: "https://vocaledit.mashiro3.com/" },
   { name: "Nightcore Creator", kind: "Tools", href: "https://nightcore.mashiro3.com/" },
   { name: "ましろ㌠ドロー", kind: "Tools", href: "https://draw.mashiro3.com" },
