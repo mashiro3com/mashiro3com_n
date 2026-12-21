@@ -1,0 +1,10 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.mashiro3com/mashiro3-site",
+  "title": "mashiro3.com",
+  "description": "ましろ㌠のサービス・キャラクター・SNS・配布ソフトを調べられる公開情報サーバー。",
+  "version": "1.0.0",
+  "websiteUrl": "https://mashiro3.com",
+  "repository": { "url": "https://github.com/mashiro3com/mashiro3com_n", "source": "github" },
+  "remotes": [{ "type": "streamable-http", "url": "https://mashiro3.com/mcp" }]
+}

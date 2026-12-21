@@ -250,3 +250,8 @@ button, a, .thumb { touch-action: manipulation; }
   .ids .btn { flex: 1 1 100%; justify-content: flex-start; overflow-wrap: anywhere; height: auto; padding-block: var(--space-xs); }
   .foot__row { flex-direction: column; align-items: flex-start; }
 }
+
+/* AI 向けの入り口: 人の目には邪魔にならない小さな一行 */
+.foot__ai { margin-top: var(--space-md); font-size: var(--text-xs); color: var(--color-muted); opacity: 0.7; }
+.foot__ai a { text-decoration: none; }
+.foot__ai a:hover { text-decoration: underline; }
