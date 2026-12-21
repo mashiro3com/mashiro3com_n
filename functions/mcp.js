@@ -43,7 +43,6 @@ code{font:0.9rem ui-monospace,Consolas,monospace;background:var(--bg);border:1px
 ul{margin:0;padding-left:1.2em;color:var(--mut)}li b{color:var(--fg);font-family:ui-monospace,Consolas,monospace;font-weight:600}
 a{color:var(--acc)}.pill{justify-self:start;font-size:.8rem;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--mut)}
 </style></head><body><main>
-<span class="pill">MCP サーバー · 読み取り専用 · 認証なし</span>
 <h1>これは AI 用の入り口です</h1>
 <p>ブラウザで開くと説明だけが出ます。AI アプリに登録すると、ましろ㌠のサービスやダウンロードを AI が直接調べられます。</p>
 <section class="card"><h2>Claude Code に登録</h2><code>claude mcp add --transport http mashiro3 https://mashiro3.com/mcp</code></section>
