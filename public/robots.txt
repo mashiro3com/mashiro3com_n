@@ -1,6 +1,9 @@
+# 方針: AIによる「検索・回答・ユーザー操作の代行」は歓迎。モデルの「学習」目的の収集は不可。
 User-agent: *
-Content-signal: search=yes,ai-train=no
+Content-signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
 
+# 学習目的のクローラ
 User-agent: Amazonbot
 Disallow: /
 
@@ -11,9 +14,6 @@ User-agent: Bytespider
 Disallow: /
 
 User-agent: CCBot
-Disallow: /
-
-User-agent: ChatGPT-User
 Disallow: /
 
 User-agent: ClaudeBot
@@ -37,19 +37,26 @@ Disallow: /
 User-agent: meta-externalagent
 Disallow: /
 
-User-agent: OAI-SearchBot
-Disallow: /
-
-User-agent: PerplexityBot
-Disallow: /
-
 User-agent: PetalBot
 Disallow: /
 
 User-agent: YouBot
 Disallow: /
 
-User-agent: *
+# 検索・回答生成・ユーザーの依頼で動くエージェント (許可)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Claude-SearchBot
 Allow: /
 
 Sitemap: https://mashiro3.com/sitemap-index.xml

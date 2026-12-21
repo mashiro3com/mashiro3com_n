@@ -12,6 +12,13 @@ const fullTitle = title ? `${title} / ましろ㌠` : "ましろ㌠";
 const og = await getImage({ src: avatar, width: 400, height: 400, format: "webp", quality: 75 });
 const ogUrl = new URL(og.src, Astro.site).href;
 const canonical = new URL(Astro.url.pathname.replace(/index\.html$/, "").replace(/\.html$/, "") || "/", Astro.site).href;
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", "@id": "https://mashiro3.com/#site", name: "ましろ㌠", url: "https://mashiro3.com/", inLanguage: "ja", description },
+    { "@type": "Person", "@id": "https://mashiro3.com/#me", name: "ましろ㌠", url: "https://mashiro3.com/", sameAs: ["https://x.com/mashiro3com", "https://github.com/mashiro3com", "https://www.instagram.com/mashiro3com", "https://www.twitch.tv/mashiro3com", "https://steamcommunity.com/id/mashirovoc/", "https://s.mashiro3.com/@mashirovoc"] },
+  ],
+};
 const links = [
   ["/#services", "Services", "services"],
   ["/#links", "Links", "links"],
@@ -22,7 +29,13 @@ const links = [
 <html lang="ja">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f7f4f2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#151210" media="(prefers-color-scheme: dark)" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
+    <link rel="alternate" type="application/json" href="/site.json" title="Site data" />
+    <link rel="mcp" href="/.well-known/mcp/server-card.json" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="color-scheme" content="light dark" />
@@ -83,11 +96,37 @@ const links = [
       </div>
     </footer>
     <script>
+      // WebMCP: AIエージェントがブラウザ上でこのサイトのツールを直接呼べるようにする (対応ブラウザのみ)。
+      const mc = (navigator as any).modelContext;
+      if (mc?.registerTool) {
+        let cache: Promise<any> | undefined;
+        const data = () => (cache ??= fetch("/site.json").then((r) => r.json()));
+        const out = (v: unknown) => ({ content: [{ type: "text", text: JSON.stringify(v, null, 2) }] });
+        const tool = (name: string, description: string, inputSchema: object, execute: (a: any) => Promise<unknown>, annotations: object = { readOnlyHint: true }) => {
+          try { mc.registerTool({ name, description, inputSchema, annotations, execute: async (a: any) => out(await execute(a ?? {})) }); } catch {}
+        };
+        const none = { type: "object", properties: {} };
+        tool("list_services", "ましろ㌠の運営・開発サービス一覧。kindで絞り込み可。", { type: "object", properties: { kind: { type: "string", enum: ["Game", "Web service", "Software", "Tools"] } } }, async (a) => (await data()).services.filter((s: any) => !a.kind || s.kind === a.kind));
+        tool("list_characters", "キャラクター一覧。", none, async () => (await data()).characters);
+        tool("list_downloads", "配布中ソフトとダウンロードURL。", none, async () => (await data()).archive.filter((x: any) => !x.deprecated));
+        tool("get_contact", "SNS・連絡先・Discord招待リンク。", none, async () => { const d = await data(); return { socials: d.socials, contacts: d.contacts, discord: d.discord }; });
+        tool("set_theme", "表示テーマを切り替える (light / dark / system)。", { type: "object", properties: { theme: { type: "string", enum: ["light", "dark", "system"] } }, required: ["theme"] }, async (a) => {
+          document.querySelector<HTMLButtonElement>(`[data-set-theme="${a.theme}"]`)?.click();
+          return { theme: a.theme };
+        }, { readOnlyHint: false, idempotentHint: true });
+      }
+    </script>
+    <script>
       const root = document.documentElement;
       const buttons = document.querySelectorAll<HTMLButtonElement>("[data-set-theme]");
       const mark = () => {
         const cur = root.dataset.theme ?? "system";
         buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.setTheme === cur)));
+        // 手動テーマのときはブラウザのバー色もそれに合わせる
+        document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((m) => {
+          const dark = m.media.includes("dark");
+          m.content = cur === "system" ? (dark ? "#151210" : "#f7f4f2") : cur === "dark" ? "#151210" : "#f7f4f2";
+        });
       };
       buttons.forEach((b) =>
         b.addEventListener("click", () => {

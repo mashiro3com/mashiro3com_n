@@ -210,3 +210,43 @@ a.big--board:hover { box-shadow: var(--cast-stock-lift); }
 .filter button { min-height: 36px; border: 0; border-radius: var(--radius-input); background: transparent; color: var(--color-muted); font: 500 var(--text-sm)/1 var(--font-display); cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
 .filter button:hover { color: var(--color-ink); }
 .filter button[aria-pressed="true"] { background: var(--color-cotton); color: var(--color-print); box-shadow: var(--edge-stock), var(--cast-stock); }
+
+/* ---------- mobile (HIG: layout.md safe areas / accessibility.md target size) ---------- */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+button, a, .thumb { touch-action: manipulation; }
+/* notch / home indicator: keep content out of the unsafe areas */
+.container { padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right)); }
+.foot { padding-bottom: calc(var(--space-xl) + env(safe-area-inset-bottom)); }
+.nav { padding-top: env(safe-area-inset-top); }
+@media (max-width: 60rem) {
+  .theme { right: max(var(--space-md), env(safe-area-inset-right)); bottom: max(var(--space-md), env(safe-area-inset-bottom)); }
+  /* the floating theme switch must never cover the last line of the footer */
+  body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+}
+/* hover effects only where hover exists; touch gets press feedback instead */
+@media (hover: none) {
+  a.lift:hover, button.lift:hover, .btn:hover, .thumb:hover { translate: 0 0; }
+  .row:hover { background: transparent; }
+  .row:active { background: var(--color-paper-2); }
+}
+/* touch: every control reaches 44pt (accessibility.md) */
+@media (pointer: coarse) {
+  .btn, .btn--sm { min-height: 44px; }
+  .nav__links a { min-height: 44px; }
+  .filter button { min-height: 44px; }
+  .thumb { width: 56px; height: 56px; }
+  .row { min-height: 64px; }
+}
+@media (max-width: 40rem) {
+  .nav .container { flex-wrap: nowrap; gap: var(--space-xs); }
+  .nav__side { gap: 0; }
+  .hero { padding-block: var(--space-lg); }
+  .hero .btns .btn { flex: 1 1 auto; }
+  /* character picker: one swipeable row instead of a wrapping pile */
+  .stage.is-js .thumbs { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x proximity; overscroll-behavior-x: contain; scrollbar-width: none; margin-inline: calc(var(--space-lg) * -1); padding-inline: var(--space-lg); padding-block: var(--space-2xs); }
+  .thumb { flex: none; scroll-snap-align: center; }
+  .filter { max-width: 100%; overflow-x: auto; scrollbar-width: none; flex-wrap: nowrap; }
+  .filter button { flex: none; white-space: nowrap; }
+  .ids .btn { flex: 1 1 100%; justify-content: flex-start; overflow-wrap: anywhere; height: auto; padding-block: var(--space-xs); }
+  .foot__row { flex-direction: column; align-items: flex-start; }
+}
