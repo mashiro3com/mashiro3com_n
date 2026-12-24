@@ -4,9 +4,10 @@ import Base from "../layouts/Base.astro";
 <Base title="404" description="ページが見つかりません。">
   <section class="nf">
     <div class="container">
-      <h1>ページが見つかりません</h1>
-      <p class="lead">削除されたか、URLが間違っているかもしれません。</p>
-      <a class="btn btn--primary" href="/">トップへ戻る</a>
+      <p class="nf__code" aria-hidden="true">404</p>
+      <h1 data-reveal>ページが見つかりません</h1>
+      <p class="lead" data-reveal style="--i:1">削除されたか、URLが間違っているかもしれません。</p>
+      <a class="btn btn--primary" href="/" data-reveal style="--i:2">トップへ戻る</a>
     </div>
   </section>
 </Base>

@@ -15,16 +15,16 @@ const notices = [
   <div>
     <div class="container">
       <section class="w3__hero" aria-labelledby="t">
-        <div>
+        <div data-reveal>
           <h1 id="t">ましろ㌠ Web3</h1>
           <p class="lead">Hello decentralised internet world!</p>
           <div class="domain">
             <code>mashiro3.brave</code>
-            <button class="btn btn--primary" type="button" data-copy="mashiro3.brave" data-label="ドメイン">コピー</button>
+            <button class="btn btn--primary" type="button" data-copy="mashiro3.brave" data-label="ドメイン"><span class="copy__idle">コピー</span><span class="copy__done"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg>コピーしました</span></button>
             <a class="btn" href="https://ud.me/mashiro3.brave" target="_blank" rel="noopener noreferrer">Unstoppable Domains</a>
           </div>
         </div>
-        <div class="w3__coin stock">
+        <div class="w3__coin" data-reveal style="--i:2">
           <Image src={token} width={400} height={400} format="webp" quality={70} alt="MSR3 トークンのアイコン" loading="eager" />
         </div>
       </section>
@@ -33,23 +33,23 @@ const notices = [
 
   <section class="sec" id="go">
     <div class="container">
-      <div class="head">
+      <div class="head" data-reveal>
         <h2>ましろ㌠GO (MSR3)</h2>
         <p class="lead">Polygon Network 上のデジタル記念品です。</p>
       </div>
-      <dl class="figs">
-        <div class="fig stock"><dt>レート</dt><dd>1 MSR3 = 0 JPY</dd></div>
-        <div class="fig stock"><dt>発行量</dt><dd class="num">1,000,000</dd></div>
-        <div class="fig stock"><dt>ネットワーク</dt><dd>Polygon</dd></div>
+      <dl class="figs" data-stagger>
+        <div class="fig tile"><dt>レート</dt><dd>1 MSR3 = 0 JPY</dd></div>
+        <div class="fig tile"><dt>発行量</dt><dd class="num">1,000,000</dd></div>
+        <div class="fig tile"><dt>ネットワーク</dt><dd>Polygon</dd></div>
       </dl>
-      <div class="notice stock">
+      <div class="notice tile" data-reveal>
         <h2>【MSR3トークンに関する重要事項説明】</h2>
         <dl>
           {notices.map(([k, v]) => (<><dt>{k}</dt><dd>{v}</dd></>))}
         </dl>
       </div>
-      <div class="contract">
-        <button class="btn btn--sm" type="button" data-copy={CONTRACT} data-label="Contract">Contract：{CONTRACT}</button>
+      <div class="contract" data-reveal>
+        <button class="btn btn--sm" type="button" data-copy={CONTRACT} data-label="Contract"><span class="copy__idle">Contract：{CONTRACT}</span><span class="copy__done"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg>コピーしました</span></button>
         <a class="btn btn--sm" href={`https://thirdweb.com/polygon/${CONTRACT}`} target="_blank" rel="noopener noreferrer">thirdweb で見る</a>
         <a class="btn btn--sm" href="https://opensea.io/mashiro3" target="_blank" rel="noopener noreferrer">OpenSea</a>
       </div>
@@ -57,17 +57,4 @@ const notices = [
     </div>
   </section>
 
-  <script>
-    const status = document.querySelector<HTMLElement>(".copy-status");
-    document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((b) =>
-      b.addEventListener("click", async () => {
-        try {
-          await navigator.clipboard.writeText(b.dataset.copy ?? "");
-          if (status) status.textContent = `${b.dataset.label} をコピーしました`;
-        } catch {
-          if (status) status.textContent = "コピーできませんでした。手動でコピーしてください。";
-        }
-      }),
-    );
-  </script>
 </Base>

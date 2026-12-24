@@ -5,19 +5,19 @@ import { archive } from "../data/site";
 <Base title="Archive" description="ましろ㌠のソフトウェアのダウンロード。" current="archive">
   <section class="page-head">
     <div class="container">
-      <h1>Archive</h1>
-      <p class="lead">ましろ㌠のソフトウェアをダウンロードできます。</p>
+      <h1 data-reveal>Archive</h1>
+      <p class="lead" data-reveal style="--i:1">ましろ㌠のソフトウェアをダウンロードできます。</p>
     </div>
   </section>
   <section class="sec sec--flush">
     <div class="container">
       {archive.length === 0 ? (
-        <div class="stock empty">
+        <div class="tile empty" data-reveal>
           <h2>準備中です</h2>
           <p>ダウンロードできるソフトウェアは、もうすぐ並びます。</p>
         </div>
       ) : (
-        <ul class="rows">
+        <ul class="rows dl-list" data-stagger>
           {archive.map((a, i) => {
             const latest = a.versions[0];
             const many = a.versions.length > 1;
