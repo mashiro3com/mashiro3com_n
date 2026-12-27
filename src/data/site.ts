@@ -3,8 +3,6 @@ import iris from "../assets/chibi/chibi_iris.webp";
 import pop from "../assets/chibi/chibi_popchan.webp";
 import qnt from "../assets/chibi/chibi_qnt.webp";
 import kawaii from "../assets/chibi/chibi_kawaiisoft.webp";
-import night from "../assets/chibi/nightcore-chan-tachie.webp";
-import voca from "../assets/chibi/vocaedi-chan-tachie.webp";
 import millefy from "../assets/chibi/chibi_millefy.webp";
 import viola from "../assets/chibi/chibi_viola.webp";
 import rosec from "../assets/chibi/chibi_rosec.webp";
@@ -30,8 +28,6 @@ export const characters: Character[] = [
   { name: "ポップちゃん", group: "mashiro3", role: "Game / Pop", text: "ゲームコントローラーのリボンがトレードマークの、元気でポップな女の子。", image: pop, href: "https://kawaiiplayer2.mashiro3.com/" },
   { name: "クオリア", group: "mashiro3", role: "Quantum Entity", text: "量子をモチーフにした不思議な存在。観測されるまで姿が定まらない。", image: qnt, href: "https://quantum.mashiro3.com/" },
   { name: "かわそふと", group: "Software", role: "Mascot", text: "かわいいソフトウェアの化身。", image: kawaii, href: "https://kawaiisoundstudio.mashiro3.com/" },
-  { name: "ナイコア", group: "Software", role: "DJ / Nightcore", text: "ナイトコアを体現するDJキャラクター。", image: night, href: "https://nightcore.mashiro3.com/" },
-  { name: "ボカえでぃ", group: "Software", role: "Vocal Editor", text: "ボーカル編集ソフトの化身。", image: voca, href: "https://vocaledit.mashiro3.com/" },
   { name: "ミルフィー", group: "Gothic", role: "Gothic Sweet", text: "銀髪にクロスとハートをまとった、ゴシックで甘い雰囲気の女の子。", image: millefy },
   { name: "ヴィオラ", group: "Gothic", role: "Gothic Violet", text: "紫のリボンとレースをまとった、物静かでゴシックな銀髪の女の子。", image: viola },
   { name: "ロゼック", group: "Gothic", role: "Gothic Punk", text: "黒と赤のメッシュ髪に、くまのぬいぐるみを抱えたパンクなゴシック少女。", image: rosec },

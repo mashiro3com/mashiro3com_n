@@ -9,7 +9,7 @@ import { readdirSync } from "node:fs";
 
 const SIZE = 800;
 // standing figures with arms raised are width-limited and read small; zoom them in (arms may be cropped)
-const ZOOM = { "vocaedi-chan-tachie.png": 1.15, "nightcore-chan-tachie.png": 1.2 };
+const ZOOM = {};
 const MIN_CROP = 0.3;    // always frame at least this fraction of the body height (skips stray hair tips)
 const MAX_CROP = 0.75;   // never frame deeper than this fraction of the body height
 const FILL_W = 0.96;     // how much of the canvas width the upper body should span
