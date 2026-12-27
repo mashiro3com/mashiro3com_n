@@ -312,3 +312,47 @@
   .stage { padding: var(--space-lg); }
   .panel { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
 }
+
+/* ---------- Project NØA: one dark, pink-lit tile above Services ---------- */
+.noa { --noa: #ff4fb0; position: relative; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); border-radius: var(--radius-xl); overflow: hidden; isolation: isolate; background: #16070f; color: #f5f5f7; transition: transform 600ms var(--spring), box-shadow 600ms var(--ease-apple); }
+.noa:hover { transform: scale(1.01); box-shadow: 0 24px 64px rgb(255 79 176 / 0.25); }
+.noa:active { transform: scale(0.99); transition-duration: var(--m-feedback); }
+.noa__img { overflow: hidden; min-height: 100%; }
+.noa__img img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; transform: scale(1.04); transition: transform 1.2s var(--ease-out); }
+.noa:hover .noa__img img { transform: scale(1.1); }
+.noa__text { position: relative; display: grid; align-content: center; gap: var(--space-md); padding: var(--space-2xl) var(--space-xl); background: radial-gradient(120% 90% at 100% 0%, rgb(255 79 176 / 0.22), transparent 60%); }
+.noa__eyebrow { font-weight: 700; color: var(--noa); }
+.noa h2 { font-size: clamp(2rem, 3vw + 0.75rem, 3.25rem); }
+.noa__text > p:not(.noa__eyebrow) { color: #c7b9c1; }
+.noa__chips { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin: 0; padding: 0; list-style: none; }
+.noa__chips li { padding: 3px 10px; border-radius: var(--radius-pill); font-size: var(--text-xs); font-weight: 700; color: #ffd1ea; box-shadow: inset 0 0 0 1px rgb(255 79 176 / 0.45); }
+.noa__go { display: inline-flex; align-items: center; gap: 4px; margin-top: var(--space-sm); font-weight: 700; color: var(--noa); }
+.noa__go svg { transition: transform var(--m-change) var(--ease-apple); }
+.noa:hover .noa__go svg { transform: translateX(4px); }
+/* the Ø glints once when the tile arrives */
+.js-motion .noa.is-in .noa__eyebrow { animation: glint 1.6s var(--ease-apple) 400ms both; }
+@keyframes glint { 0% { text-shadow: none; } 40% { text-shadow: 0 0 18px rgb(255 79 176 / 0.9); } 100% { text-shadow: none; } }
+@media (max-width: 60rem) {
+  .noa { grid-template-columns: minmax(0, 1fr); }
+  .noa__img { aspect-ratio: 1200 / 630; }
+  .noa__text { padding: var(--space-xl) var(--space-lg); }
+}
+@media (hover: none) { .noa:hover { transform: none; box-shadow: none; } .noa:hover .noa__img img { transform: scale(1.04); } }
+.noa__img { aspect-ratio: 1200 / 630; min-height: 0; align-self: center; }
+.noa__img img { object-position: 50% 50%; transform: none; }
+.noa:hover .noa__img img { transform: scale(1.05); }
+@media (hover: none) { .noa:hover .noa__img img { transform: none; } }
+.noa__text { padding: var(--space-lg) var(--space-xl); gap: var(--space-sm); }
+@media (max-width: 60rem) { .noa__text { padding: var(--space-xl) var(--space-lg); } }
+
+/* services: name with a one-line description */
+.row { min-height: 88px; padding-block: var(--space-sm); }
+.row__main { display: grid; gap: 2px; min-width: 0; }
+.row__main p { font-size: var(--text-sm); color: var(--label-2); }
+.row:hover .row__main p { color: var(--label); transition: color var(--m-feedback) var(--ease-apple); }
+@media (max-width: 60rem) { .row__main { grid-column: 1; } }
+/* the filter already names the category, so the row gives that space to the description */
+.row .tag { display: none; }
+.row { grid-template-columns: minmax(0, 1fr) auto 24px; }
+.row__host { font-size: var(--text-xs); }
+@media (max-width: 60rem) { .row { grid-template-columns: minmax(0, 1fr) 24px; } .row__main, .row__host { grid-column: 1; } }

@@ -8,6 +8,7 @@ import voca from "../assets/chibi/vocaedi-chan-tachie.webp";
 import millefy from "../assets/chibi/chibi_millefy.webp";
 import viola from "../assets/chibi/chibi_viola.webp";
 import rosec from "../assets/chibi/chibi_rosec.webp";
+import noa from "../assets/chibi/chibi_noa.webp";
 
 export { n as avatar };
 
@@ -24,6 +25,7 @@ export type Character = {
 
 export const characters: Character[] = [
   { name: "ましろ㌠", group: "mashiro3", role: "ゲーム / 開発 / 会計", text: "サイトのオーナー。ゲーム・開発・会計が得意。", image: n },
+  { name: "NØA", group: "Project NØA", role: "Game / 3D", text: "ピンクと黒の地雷系パンク少女。", image: noa, href: "https://noa.mashiro3.com/" },
   { name: "アイリス", group: "mashiro3", role: "Super Intelligence AI", text: "ましろ㌠を支えるスーパーインテリジェンスAI。", image: iris },
   { name: "ポップちゃん", group: "mashiro3", role: "Game / Pop", text: "ゲームコントローラーのリボンがトレードマークの、元気でポップな女の子。", image: pop, href: "https://kawaiiplayer2.mashiro3.com/" },
   { name: "クオリア", group: "mashiro3", role: "Quantum Entity", text: "量子をモチーフにした不思議な存在。観測されるまで姿が定まらない。", image: qnt, href: "https://quantum.mashiro3.com/" },
@@ -104,23 +106,23 @@ export const archive: ArchiveItem[] = [
 export const serviceKinds = ["Game", "Web service", "Software", "Tools"] as const;
 export type ServiceKind = (typeof serviceKinds)[number];
 
-export const services: { name: string; kind: ServiceKind; href: string }[] = [
-  { name: "Minecraft ましろ鯖", kind: "Game", href: "https://minecraft.mashiro3.com" },
-  { name: "LoL スキンビュアー", kind: "Game", href: "https://leagueskins.mashiro3.com" },
-  { name: "Morse Code Typer", kind: "Game", href: "https://morse.mashiro3.com" },
-  { name: "Sharkey", kind: "Web service", href: "https://s.mashiro3.com" },
-  { name: "量子コンピュータ入門", kind: "Web service", href: "https://quantum.mashiro3.com" },
-  { name: "kawaiiplayer2", kind: "Software", href: "https://kawaiiplayer2.mashiro3.com/" },
-  { name: "kawaiicodeeditor", kind: "Software", href: "https://kawaiicodeeditor.mashiro3.com/" },
-  { name: "Kawaii Sound Studio", kind: "Software", href: "https://kawaiisoundstudio.mashiro3.com/" },
-  { name: "m3imdl", kind: "Software", href: "https://m3imdl.mashiro3.com/" },
-  { name: "m3AMRS", kind: "Software", href: "https://m3amrs.mashiro3.com/" },
-  { name: "m3-mmd-engine", kind: "Software", href: "https://m3mmd.mashiro3.com/" },
-  { name: "Vocal Editor", kind: "Tools", href: "https://vocaledit.mashiro3.com/" },
-  { name: "Nightcore Creator", kind: "Tools", href: "https://nightcore.mashiro3.com/" },
-  { name: "ましろ㌠ドロー", kind: "Tools", href: "https://draw.mashiro3.com" },
-  { name: "ましろ㌠IT - Tools", kind: "Tools", href: "https://ittools.mashiro3.com" },
-  { name: "ましろ㌠PDF", kind: "Tools", href: "https://pdf.mashiro3.com" },
+export const services: { name: string; kind: ServiceKind; href: string; text: string }[] = [
+  { name: "Minecraft ましろ鯖", text: "Discord から参加できる Minecraft サーバー。", kind: "Game", href: "https://minecraft.mashiro3.com" },
+  { name: "LoL スキンビュアー", text: "League of Legends のスキンを見られるビュアー。", kind: "Game", href: "https://leagueskins.mashiro3.com" },
+  { name: "Morse Code Typer", text: "モールス信号を打って遊ぶタイピングゲーム。", kind: "Game", href: "https://morse.mashiro3.com" },
+  { name: "Sharkey", text: "ましろ㌠のSNSサーバー（Misskey 系）。", kind: "Web service", href: "https://s.mashiro3.com" },
+  { name: "量子コンピュータ入門", text: "量子コンピュータのしくみを学べる入門サイト。", kind: "Web service", href: "https://quantum.mashiro3.com" },
+  { name: "kawaiiplayer2", text: "音楽も動画も、かわいくて軽いプレイヤー。", kind: "Software", href: "https://kawaiiplayer2.mashiro3.com/" },
+  { name: "kawaiicodeeditor", text: "かわいくて軽い、AI チャットつきのコードエディタ。", kind: "Software", href: "https://kawaiicodeeditor.mashiro3.com/" },
+  { name: "Kawaii Sound Studio", text: "動画の音のキー・速度・EQ を変える Chrome 拡張。", kind: "Software", href: "https://kawaiisoundstudio.mashiro3.com/" },
+  { name: "m3imdl", text: "URL を貼るだけで動画・音声を保存するダウンローダー。", kind: "Software", href: "https://m3imdl.mashiro3.com/" },
+  { name: "m3AMRS", text: "AI で作った曲の音質を、ローカルで整えるスタジオ。", kind: "Software", href: "https://m3amrs.mashiro3.com/" },
+  { name: "m3-mmd-engine", text: "ブラウザで MMD を動かす WebGPU エンジン。", kind: "Software", href: "https://m3mmd.mashiro3.com/" },
+  { name: "Vocal Editor", text: "曲をボーカルと伴奏に分ける、ブラウザのツール。", kind: "Tools", href: "https://vocaledit.mashiro3.com/" },
+  { name: "Nightcore Creator", text: "速度とピッチを変えて、曲をナイトコアにする。", kind: "Tools", href: "https://nightcore.mashiro3.com/" },
+  { name: "ましろ㌠ドロー", text: "手書き風の図が描けるホワイトボード。", kind: "Tools", href: "https://draw.mashiro3.com" },
+  { name: "ましろ㌠IT - Tools", text: "変換やエンコードなど、開発に便利なツール集。", kind: "Tools", href: "https://ittools.mashiro3.com" },
+  { name: "ましろ㌠PDF", text: "結合・分割・圧縮など、ブラウザで完結する PDF ツール。", kind: "Tools", href: "https://pdf.mashiro3.com" },
 ];
 
 export const socials = [

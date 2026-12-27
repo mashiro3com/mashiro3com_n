@@ -7,7 +7,7 @@ export const GET = () => {
   L.push("機械可読データ: /site.json（全データ） / MCP: /mcp（Streamable HTTP, 読み取り専用） / WebMCP: ブラウザ上で自動登録", "");
   L.push("## ページ", ...d.pages.map((p) => `- [${p.title}](${d.site}${p.path})`), "");
   for (const k of d.serviceKinds) {
-    L.push(`## Services: ${k}`, ...d.services.filter((s) => s.kind === k).map((s) => `- [${s.name}](${s.href})`), "");
+    L.push(`## Services: ${k}`, ...d.services.filter((s) => s.kind === k).map((s) => `- [${s.name}](${s.href}): ${s.text}`), "");
   }
   L.push("## キャラクター", ...d.characters.map((c) => `- ${c.name}（${c.group} / ${c.role}）: ${c.text}${c.href ? ` ${c.href}` : ""}`), "");
   L.push("## SNS・連絡先", ...d.socials.map((s) => `- [${s.name}](${s.href}): ${s.id}`), ...d.contacts.map((c) => `- ${c.name}: ${c.value}`), `- Discord サーバー: ${d.discord}`, "");
