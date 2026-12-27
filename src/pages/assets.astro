@@ -1,0 +1,49 @@
+---
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import { models } from "../data/site";
+const dl = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>`;
+const go = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>`;
+---
+<Base title="Assets" description="ましろ㌠のキャラクターの3Dモデル（GLB / MMD）の配布。" current="assets">
+  <section class="page-head">
+    <div class="container">
+      <h1 data-reveal>Assets</h1>
+      <p class="lead" data-reveal style="--i:1">キャラクターの3Dモデルを配布しています。GLB は Blender / Unity / Web、PMX は MMD 用です。</p>
+    </div>
+  </section>
+
+  <section class="sec sec--flush">
+    <div class="container">
+      <ul class="models" data-stagger>
+        {models.map((m, i) => (
+          <li class="model tile" id={m.slug}>
+            <div class="model__img">
+              <Image src={m.preview} widths={[800, 1600, 2400]} sizes="(max-width: 75rem) 100vw, 1104px" quality={80} alt={`${m.name} の3Dモデル。正面・斜め・背面・顔のアップ`} loading={i === 0 ? "eager" : "lazy"} />
+            </div>
+            <div class="model__body">
+              <div class="model__head">
+                <h2>{m.name}</h2>
+                <p class="label">身長 {m.height}（厚底込み）・骨 {m.bones} 本・表情つき・物理：{m.physics}（PMX のみ）</p>
+              </div>
+              {m.files ? (
+                <ul class="model__files">
+                  {m.files.map((f) => (
+                    <li>
+                      <a class="file" href={f.href} download>
+                        <span class="file__top"><strong>{f.label}</strong><span class="file__icon" set:html={dl} /></span>
+                        <span class="file__meta">{f.format}・{f.size}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <a class="btn btn--primary model__ext" href={m.external} target="_blank" rel="noopener noreferrer">noa.mashiro3.com で配布中 <Fragment set:html={go} /></a>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>

@@ -12,5 +12,8 @@ export const GET = () => {
   L.push("## キャラクター", ...d.characters.map((c) => `- ${c.name}（${c.group} / ${c.role}）: ${c.text}${c.href ? ` ${c.href}` : ""}`), "");
   L.push("## SNS・連絡先", ...d.socials.map((s) => `- [${s.name}](${s.href}): ${s.id}`), ...d.contacts.map((c) => `- ${c.name}: ${c.value}`), `- Discord サーバー: ${d.discord}`, "");
   L.push("## Archive（配布中のソフト）", ...d.archive.map((a) => `- ${a.name}（${a.platform}${a.deprecated ? "・非推奨" : ""}）最新 ${a.versions[0].version}: ${a.text}`), "");
+  L.push("## Assets（3Dモデルの配布）", ...d.models.map((m) => m.files
+    ? `- ${m.name}（${m.height}・骨${m.bones}本）: ${m.files.map((f) => `[${f.label} ${f.size}](${f.href})`).join(" / ")}`
+    : `- ${m.name}（${m.height}・骨${m.bones}本）: ${m.distributedAt} で配布`), "");
   return new Response(L.join("\n"), { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 };

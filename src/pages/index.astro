@@ -37,7 +37,9 @@ const check = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" strok
                   <h2>{c.name}</h2>
                   <span class="label">{c.role}</span>
                   <p>{c.text}</p>
-                  {c.href && <a class="btn btn--sm" href={c.href} target="_blank" rel="noopener noreferrer">{new URL(c.href).host}</a>}
+                  {c.href && (c.href.startsWith("/")
+                    ? <a class="btn btn--sm" href={c.href}>3Dモデルを見る</a>
+                    : <a class="btn btn--sm" href={c.href} target="_blank" rel="noopener noreferrer">{new URL(c.href).host}</a>)}
                 </div>
               </article>
             ))}

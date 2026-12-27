@@ -28,9 +28,9 @@ export const characters: Character[] = [
   { name: "ポップちゃん", group: "mashiro3", role: "Game / Pop", text: "ゲームコントローラーのリボンがトレードマークの、元気でポップな女の子。", image: pop, href: "https://kawaiiplayer2.mashiro3.com/" },
   { name: "クオリア", group: "mashiro3", role: "Quantum Entity", text: "量子をモチーフにした不思議な存在。観測されるまで姿が定まらない。", image: qnt, href: "https://quantum.mashiro3.com/" },
   { name: "かわそふと", group: "Software", role: "Mascot", text: "かわいいソフトウェアの化身。", image: kawaii, href: "https://kawaiisoundstudio.mashiro3.com/" },
-  { name: "ミルフィー", group: "Gothic", role: "Gothic Sweet", text: "銀髪にクロスとハートをまとった、ゴシックで甘い雰囲気の女の子。", image: millefy },
-  { name: "ヴィオラ", group: "Gothic", role: "Gothic Violet", text: "紫のリボンとレースをまとった、物静かでゴシックな銀髪の女の子。", image: viola },
-  { name: "ロゼック", group: "Gothic", role: "Gothic Punk", text: "黒と赤のメッシュ髪に、くまのぬいぐるみを抱えたパンクなゴシック少女。", image: rosec },
+  { name: "ミルフィー", group: "Gothic", role: "Gothic Sweet", text: "銀髪にクロスとハートをまとった、ゴシックで甘い雰囲気の女の子。", image: millefy, href: "/assets#millefy" },
+  { name: "ヴィオラ", group: "Gothic", role: "Gothic Violet", text: "紫のリボンとレースをまとった、物静かでゴシックな銀髪の女の子。", image: viola, href: "/assets#viola" },
+  { name: "ロゼック", group: "Gothic", role: "Gothic Punk", text: "黒と赤のメッシュ髪に、くまのぬいぐるみを抱えたパンクなゴシック少女。", image: rosec, href: "/assets#rosec" },
 ];
 
 const DISTRIBUTION = "https://distribution.mashiro3.com";
@@ -134,4 +134,31 @@ export const ids = [
   { name: "Discord", value: "mashiro3com" },
   { name: "Riot", value: "mashiro3#0000" },
   { name: "Email", value: "me@mashiro3.com" },
+];
+
+// 3Dモデルの配布。ファイルは distribution.mashiro3.com/models/<slug>/ に置く。
+// external があるキャラは、そのサイトで配布しているのでボタンはそちらへ飛ばす。
+import mPrevMillefy from "../assets/models/millefy.webp";
+import mPrevViola from "../assets/models/viola.webp";
+import mPrevRosec from "../assets/models/rosec.webp";
+import mPrevNoa from "../assets/models/noa.webp";
+
+export type ModelFile = { label: string; format: string; size: string; href: string };
+export type Model = { slug: string; name: string; height: string; bones: number; physics: string; preview: ImageMetadata; files?: ModelFile[]; external?: string };
+
+const M = `${DISTRIBUTION}/models`;
+const files = (slug: string, file: string, sizes: [string, string, string]): ModelFile[] => [
+  { label: "GLB", format: "GLB", size: sizes[0], href: `${M}/${slug}/${file}.glb` },
+  { label: "GLB（PBR）", format: "GLB", size: sizes[1], href: `${M}/${slug}/${file}_PBR.glb` },
+  { label: "MMD", format: "PMX / ZIP", size: sizes[2], href: `${M}/${slug}/${file}_MMD.zip` },
+];
+
+export const models: Model[] = [
+  { slug: "millefy", name: "ミルフィー", height: "158cm", bones: 184, physics: "前髪・髪・スカートなど", preview: mPrevMillefy,
+    files: files("millefy", "Millefy", ["19.2 MB", "27.3 MB", "17.6 MB"]) },
+  { slug: "viola", name: "ヴィオラ", height: "165cm", bones: 161, physics: "前髪・髪・スカートなど", preview: mPrevViola,
+    files: files("viola", "Viotra", ["20.7 MB", "29.9 MB", "24.1 MB"]) },
+  { slug: "rosec", name: "ロゼック", height: "162cm", bones: 156, physics: "前髪・髪・スカート・袖リボン・髪飾り", preview: mPrevRosec,
+    files: files("rosec", "Rosec", ["20.1 MB", "28.8 MB", "33.1 MB"]) },
+  { slug: "noa", name: "NØA", height: "162cm", bones: 181, physics: "前髪・髪・スカート・上着のすそ・袖リボン", preview: mPrevNoa, external: "https://noa.mashiro3.com/" },
 ];
