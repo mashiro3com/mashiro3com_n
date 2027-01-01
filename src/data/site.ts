@@ -38,10 +38,13 @@ const DISTRIBUTION = "https://distribution.mashiro3.com";
 export type ArchiveVersion = { version: string; date: string; size: string; href: string };
 // versions は新しい順。先頭が最新版で、2つ以上あるときは「ダウンロード」の右に▽が出て選べる。
 // deprecated = 非推奨 (ダウンロードはできる)。unpublished = 公開停止 (ダウンロードを出さない)。
-export type ArchiveItem = { name: string; platform: string; text: string; deprecated?: boolean; unpublished?: boolean; versions: ArchiveVersion[] };
+// href だけの項目は、ダウンロードではなくブラウザで使う Web ツール（「ひらく」ボタンになる）。
+export type ArchiveItem = { name: string; platform: string; text: string; deprecated?: boolean; unpublished?: boolean; versions?: ArchiveVersion[]; href?: string };
 
 // 現在公開中の kawaiiplayer2 と、7z のパッケージは載せない。
 export const archive: ArchiveItem[] = [
+  { name: "Nightcore Creator", platform: "Web", text: "速度とピッチを変えて、曲をナイトコアにする。", href: "https://nightcore.mashiro3.com/" },
+  { name: "Vocal Editor", platform: "Web", text: "曲をボーカルと伴奏に分ける、ブラウザのツール。", href: "https://vocaledit.mashiro3.com/" },
   {
     name: "kawaii-player", platform: "Windows", text: "かわいい音楽・動画プレイヤー。",
     versions: [
@@ -99,7 +102,7 @@ export const archive: ArchiveItem[] = [
   },
 ];
 
-export const serviceKinds = ["Game", "Web service", "Software", "Tools"] as const;
+export const serviceKinds = ["Tools", "Game", "Web service", "Software"] as const;
 export type ServiceKind = (typeof serviceKinds)[number];
 
 export const services: { name: string; kind: ServiceKind; href: string; text: string }[] = [
@@ -114,8 +117,7 @@ export const services: { name: string; kind: ServiceKind; href: string; text: st
   { name: "m3imdl", text: "URL を貼るだけで動画・音声を保存するダウンローダー。", kind: "Software", href: "https://m3imdl.mashiro3.com/" },
   { name: "m3AMRS", text: "AI で作った曲の音質を、ローカルで整えるスタジオ。", kind: "Software", href: "https://m3amrs.mashiro3.com/" },
   { name: "m3-mmd-engine", text: "ブラウザで MMD を動かす WebGPU エンジン。", kind: "Software", href: "https://m3mmd.mashiro3.com/" },
-  { name: "Vocal Editor", text: "曲をボーカルと伴奏に分ける、ブラウザのツール。", kind: "Tools", href: "https://vocaledit.mashiro3.com/" },
-  { name: "Nightcore Creator", text: "速度とピッチを変えて、曲をナイトコアにする。", kind: "Tools", href: "https://nightcore.mashiro3.com/" },
+  { name: "m3-design", text: "React・Astro・Tauri などを、おなじ見た目で作る UI キット。", kind: "Tools", href: "https://ui.mashiro3.com/" },
   { name: "ましろ㌠ドロー", text: "手書き風の図が描けるホワイトボード。", kind: "Tools", href: "https://draw.mashiro3.com" },
   { name: "ましろ㌠IT - Tools", text: "変換やエンコードなど、開発に便利なツール集。", kind: "Tools", href: "https://ittools.mashiro3.com" },
   { name: "ましろ㌠PDF", text: "結合・分割・圧縮など、ブラウザで完結する PDF ツール。", kind: "Tools", href: "https://pdf.mashiro3.com" },

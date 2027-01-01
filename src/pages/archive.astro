@@ -19,8 +19,9 @@ import { archive } from "../data/site";
       ) : (
         <ul class="rows dl-list" data-stagger>
           {archive.map((a, i) => {
-            const latest = a.versions[0];
-            const many = a.versions.length > 1;
+            const vs = a.versions ?? [];
+            const latest = vs[0];
+            const many = vs.length > 1;
             return (
               <li>
                 <div class="dl">
@@ -30,11 +31,18 @@ import { archive } from "../data/site";
                   </div>
                   <div class="dl__meta">
                     <span>{a.platform}</span>
+                    {latest ? (<>
                     <span>v{latest.version}</span>
                     <span>{latest.date}</span>
                     <span>{latest.size}</span>
+                    </>) : <span>{new URL(a.href!).host}</span>}
                   </div>
-                  {!a.unpublished && (
+                  {!a.unpublished && !latest && a.href && (
+                  <div class="dl__actions">
+                    <a class="btn btn--primary" href={a.href} target="_blank" rel="noopener noreferrer">ひらく</a>
+                  </div>
+                  )}
+                  {!a.unpublished && latest && (
                   <div class="dl__actions">
                     <a class={`btn btn--primary${many ? " btn--split" : ""}`} href={latest.href} rel="noopener">ダウンロード</a>
                     {many && (
@@ -47,7 +55,7 @@ import { archive } from "../data/site";
                 </div>
                 {many && !a.unpublished && (
                   <ul class="versions" id={`v${i}`} hidden>
-                    {a.versions.map((v, j) => (
+                    {vs.map((v, j) => (
                       <li>
                         <span class="versions__v">v{v.version}{j === 0 && <span class="tag">最新</span>}</span>
                         <span class="label">{v.date}</span>

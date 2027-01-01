@@ -18,7 +18,7 @@ export function publicData() {
       .filter((a) => !a.unpublished)
       .map((a) => ({
         name: a.name, platform: a.platform, text: a.text, deprecated: !!a.deprecated,
-        versions: a.versions.map((v) => ({ ...v })),
+        ...(a.versions ? { versions: a.versions.map((v) => ({ ...v })) } : {}), ...(a.href ? { href: a.href } : {}),
       })),
     models: models.map(({ name, height, bones, physics, files, external }) => ({
       name, height, bones, physics,
