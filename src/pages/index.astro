@@ -99,9 +99,10 @@ const features = [
         <div class="filter seg" role="group" aria-label="カテゴリで絞り込む" data-filter-for="service-rows">
           {serviceKinds.map((k, i) => (<button type="button" data-filter={k} aria-pressed={i === 0 ? "true" : "false"}>{k}</button>))}
         </div>
+        <noscript><style>#service-rows > li[hidden] { display: block !important; } .filter { display: none; }</style></noscript>
         <ul class="rows" id="service-rows">
           {services.map((s) => (
-            <li data-kind={s.kind}>
+            <li data-kind={s.kind} hidden={s.kind !== serviceKinds[0]}>
               <a class="row" href={s.href} target="_blank" rel="noopener noreferrer">
                 <div class="row__main"><h3>{s.name}</h3><p>{s.text}</p></div>
                 <span class="row__meta">{new URL(s.href).host}</span>
@@ -159,8 +160,6 @@ const features = [
   </section>
 
   <script>
-    // 絞り込みは、最初に選ばれている Tools から (行の切り替えはキットの motion.ts)
-    requestAnimationFrame(() => document.querySelector<HTMLButtonElement>("[data-filter-for] [aria-pressed=\"true\"]")?.click());
     // コピーしたことを、読み上げにも伝える (見た目のチェックはキットの motion.ts)
     const status = document.querySelector<HTMLElement>(".copy-status");
     document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((b) =>
