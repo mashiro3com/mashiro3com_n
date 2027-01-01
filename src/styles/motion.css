@@ -1,0 +1,118 @@
+/* 動き。.js-motion は「JS が動いていて、動きを減らす設定ではない」ときだけ <html> に付く。付かなければ、最初から全部見える。 */
+@keyframes pop { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
+@keyframes rise { from { transform: translateY(110%); } to { transform: none; } }
+@keyframes fade-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes sheen { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@keyframes breathe { from { transform: translate(-50%, -50%) scale(0.9); opacity: 0.7; } to { transform: translate(-50%, -48%) scale(1.08); opacity: 1; } }
+@keyframes float { from { transform: translateY(-6px); } to { transform: translateY(6px); } }
+@keyframes chibi-in { from { opacity: 0; transform: scale(0.86) translateY(16px); filter: blur(8px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes wave { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-8deg); } 45% { transform: rotate(6deg); } 70% { transform: rotate(-3deg); } }
+
+/* arrival: 画面に入ったら 1 回だけ。data-reveal を付ける。並びは親に data-stagger */
+.js-motion [data-reveal] { opacity: 0; transform: translateY(32px) scale(0.98); filter: blur(6px); transition: opacity var(--m-arrival) var(--ease-out), transform var(--m-arrival) var(--ease-out), filter var(--m-arrival) var(--ease-out); transition-delay: calc(var(--i, 0) * var(--m-stagger)); }
+.js-motion [data-reveal].is-in { opacity: 1; transform: none; filter: none; }
+
+/* emphasis: ヒーローの見出しが行ごとにせり上がり、アクセントの光が 1 回だけ走る */
+.line { display: block; overflow: clip; padding-bottom: 0.08em; }
+.line > span { display: inline-block; }
+.grad { background: linear-gradient(100deg, var(--label) 20%, var(--accent) 50%, var(--label) 80%) 100% 0 / 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; }
+.js-motion .line > span { animation: rise var(--m-emphasis) var(--ease-out) both; animation-delay: calc(120ms + var(--i, 0) * 120ms); }
+.js-motion .line > .grad { animation: rise var(--m-emphasis) var(--ease-out) both 240ms, sheen 2.4s var(--ease-apple) 900ms both; }
+.js-motion .hero__fade { animation: fade-up var(--m-arrival) var(--ease-out) both; animation-delay: calc(420ms + var(--i, 0) * 90ms); }
+.js-motion .hero__halo { animation: breathe 9s ease-in-out infinite alternate; }
+.js-motion .hero__chibi { animation: chibi-in 900ms var(--spring) both 300ms; }
+.js-motion .hero__chibi img { animation: float 6s ease-in-out infinite alternate 1.2s; }
+.js-motion .foot__chibi:hover { animation: wave 900ms var(--ease-apple); }
+
+/* スクロール連動 (対応ブラウザだけ) */
+@supports (animation-timeline: scroll()) {
+  .scroll-line { animation: grow linear both; animation-timeline: scroll(); }
+  @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+}
+
+/* ページの切り替え */
+/* 全体はその場で溶けて替わり、動くのは main だけ。上のバーや横のメニューなど、前と同じ物は止まって見える */
+@view-transition { navigation: auto; types: page; }
+::view-transition-group(root), ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 360ms; animation-timing-function: var(--ease-out); }
+html:active-view-transition-type(page) main { animation: page-in 360ms var(--ease-out) both; }
+@keyframes page-in { from { translate: 0 12px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; animation-delay: 0ms !important; transition-duration: 0.01ms !important; transition-delay: 0ms !important; scroll-behavior: auto !important; }
+  .scroll-line { animation: none !important; }
+  @view-transition { navigation: none; }
+}
+
+/* ---------------------------------------------------------------- mashiro3.com の動き */
+/* 画面の外へ出ていくとき、少し縮んで遠ざかる */
+@supports (animation-timeline: view()) {
+  .js-motion .recede { animation: recede linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+  @keyframes recede { to { transform: scale(0.94); opacity: 0.4; } }
+}
+/* キャラクター紹介: 5 秒ごとに入れ替わる。輪が残り時間。指やカーソルを載せている間は止まる (motion.ts) */
+.showcase { position: relative; max-width: 880px; margin-inline: auto; padding: var(--space-xl); border-radius: var(--radius-xl); background: var(--bg-2); text-align: left; overflow: hidden; isolation: isolate; }
+.js-motion .hero .showcase { animation: stage-in 1.2s var(--ease-out) both 520ms; }
+.showcase__panels { display: grid; }
+.showcase__panel { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: var(--space-xl); align-items: center; }
+.showcase__img { aspect-ratio: 1; } .showcase__img img { width: 100%; height: 100%; object-fit: contain; }
+.showcase__info { display: grid; gap: var(--space-sm); justify-items: start; } .showcase__info p { color: var(--label-2); max-width: 30ch; }
+.js-motion .showcase__panel.is-active .showcase__img img { animation: float 6s ease-in-out infinite alternate 1s; }
+.showcase.is-js .showcase__panel { visibility: hidden; opacity: 0; transition: opacity var(--m-change) var(--ease-apple), visibility 0s linear var(--m-change); }
+.showcase.is-js .showcase__panel.is-active { visibility: visible; opacity: 1; transition: opacity var(--m-change) var(--ease-apple); }
+.js-motion .showcase.is-js .is-active .showcase__img { animation: chibi-in 900ms var(--spring) both; }
+.js-motion .showcase.is-js .is-active .showcase__info > * { animation: fade-up var(--m-arrival) var(--ease-out) both; animation-delay: 260ms; }
+.js-motion .showcase.is-js .is-active .showcase__info > :nth-child(1) { animation-delay: 80ms; }
+.js-motion .showcase.is-js .is-active .showcase__info > :nth-child(2) { animation-delay: 140ms; }
+.js-motion .showcase.is-js .is-active .showcase__info > :nth-child(3) { animation-delay: 200ms; }
+.showcase__bar { display: none; align-items: center; gap: var(--space-lg); margin-top: var(--space-lg); } .showcase.is-js .showcase__bar { display: flex; }
+.thumbs { display: flex; flex: 1; flex-wrap: wrap; gap: var(--space-xs); }
+.thumb { display: grid; place-items: center; width: 48px; height: 48px; padding: 4px; border: 0; border-radius: min(14px, var(--radius-card)); background: var(--bg); color: var(--label); cursor: pointer; opacity: 0.7; transition: transform var(--m-change) var(--spring), box-shadow var(--m-change) var(--ease-apple), opacity var(--m-change); }
+.thumb img { width: 100%; height: 100%; object-fit: contain; }
+.thumb:hover { transform: translateY(-3px) scale(1.06); opacity: 1; } .thumb:active { transform: scale(0.94); }
+.thumb[aria-pressed="true"] { opacity: 1; transform: scale(1.08); box-shadow: 0 0 0 2px var(--label); }
+.showcase__play { position: relative; display: none; flex: none; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--bg); color: var(--label); cursor: pointer; transition: transform var(--m-feedback) var(--ease-apple); }
+.showcase.is-auto .showcase__play { display: grid; } .showcase__play:active { transform: scale(0.92); }
+.showcase__play .ring { position: absolute; inset: 0; width: 44px; height: 44px; transform: rotate(-90deg); }
+.ring circle { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-dasharray: 125.7; stroke-dashoffset: 125.7; stroke-linecap: round; }
+.showcase.is-playing .ring circle { animation: ring 5s linear forwards; } .showcase.is-paused .ring circle { animation-play-state: paused; }
+.showcase:not(.is-stopped) .i-play, .showcase.is-stopped .i-pause { display: none; }
+/* 絞り込み: 選び直すと、行が順に上がってくる */
+.rows .is-shown { animation: row-in 600ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 50ms); }
+.row:hover p { color: var(--label); transition: color var(--m-feedback) var(--ease-apple); }
+.filter { justify-self: start; width: fit-content; max-width: 100%; margin-bottom: var(--space-lg); overflow-x: auto; scrollbar-width: none; }
+/* リンクのカード: 矢印が回って、色が付く */
+.card__top { display: flex; align-items: start; justify-content: space-between; gap: var(--space-md); }
+.card__go { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--bg); transition: transform var(--m-change) var(--spring), background-color var(--m-change), color var(--m-change); }
+a.card:is(:hover, :focus-visible) .card__go { transform: rotate(45deg); background: var(--accent-fill); color: var(--on-accent); }
+/* 大きなカード: 名前に光が行き来する (.big--sheen) / 載せると名前が傾く (.big--tilt) */
+.big--sheen { background: #1d1d1f; color: #f5f5f7; } .big--sheen :is(p, .label) { color: #a1a1a6; }
+.big--sheen strong { background: linear-gradient(90deg, #f5f5f7, color-mix(in srgb, var(--accent-fill) 60%, #fff), #f5f5f7) 0 0 / 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; }
+.js-motion .big--sheen strong { animation: sheen 6s ease-in-out infinite alternate; }
+.big--tilt strong { display: inline-block; justify-self: start; transition: transform 600ms var(--spring); } .big--tilt:hover strong { transform: rotate(-3deg) scale(1.04); }
+/* 見出しの絵つきの帯: 載せると絵が寄る。現れたとき、小さな見出しが 1 回光る */
+.feature { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); border-radius: var(--radius-xl); overflow: hidden; isolation: isolate; background: color-mix(in srgb, var(--accent-fill) 14%, #100810); color: #f5f5f7; transition: transform 600ms var(--spring), box-shadow 600ms var(--ease-apple); }
+.feature:hover { transform: scale(1.01); box-shadow: 0 24px 64px color-mix(in srgb, var(--accent-fill) 28%, transparent); } .feature:active { transform: scale(0.99); transition-duration: var(--m-feedback); }
+.feature__img { display: grid; place-items: center; overflow: hidden; background: radial-gradient(closest-side, color-mix(in srgb, var(--accent-fill) 55%, transparent), transparent); }
+.feature__img img { width: min(300px, 80%); height: auto; transition: transform 1.2s var(--ease-out); } .feature:hover .feature__img img { transform: scale(1.06); }
+.feature__text { display: grid; align-content: center; gap: var(--space-sm); padding: var(--space-xl); }
+.feature__eyebrow, .feature__go { font-weight: 700; color: color-mix(in srgb, var(--accent-fill) 45%, #fff); }
+.feature__go { display: inline-flex; align-items: center; gap: 4px; margin-top: var(--space-sm); } .feature__go svg { transition: transform var(--m-change) var(--ease-apple); } .feature:hover .feature__go svg { transform: translateX(4px); }
+.js-motion .feature.is-in .feature__eyebrow { animation: glint 1.6s var(--ease-apple) 400ms both; }
+/* 下にひらく一覧: 矢印が回り、中身が上がってくる。<button data-expand="id" aria-expanded="false"> */
+[data-expand] svg { transition: rotate var(--m-change) var(--spring); } [data-expand][aria-expanded="true"] svg { rotate: 90deg; }
+.js-motion .expand:not([hidden]) { animation: fade-up var(--m-change) var(--ease-out) both; }
+/* ときどき 1 回転する丸い絵 */
+.coin { perspective: 800px; } .coin img { border-radius: 50%; } .js-motion .coin img { animation: coin 8s var(--ease-apple) infinite; }
+.foot__chibi { transition: transform 700ms var(--spring); }
+.js-motion .nf__code { animation: chibi-in 1s var(--spring) both; } .nf__code { font-size: clamp(6rem, 20vw, 14rem); font-weight: 700; line-height: 1; letter-spacing: -0.04em; color: var(--bg-3); }
+.nf__chibi { width: 200px; margin-top: calc(-1 * var(--space-2xl)); } .js-motion .nf__chibi { animation: chibi-in 900ms var(--spring) both 200ms; } .js-motion .nf__chibi:hover { animation: wave 900ms var(--ease-apple); }
+@keyframes stage-in { from { opacity: 0; transform: translateY(48px) scale(0.94); filter: blur(10px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes ring { to { stroke-dashoffset: 0; } }
+@keyframes row-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes glint { 0%, 100% { text-shadow: none; } 40% { text-shadow: 0 0 18px currentColor; } }
+@keyframes coin { 0%, 70% { transform: rotateY(0); } 85% { transform: rotateY(180deg); } 100% { transform: rotateY(360deg); } }
+@media (max-width: 47.5rem) {
+  .showcase { padding: var(--space-lg); } .showcase__panel { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); } .showcase__img { justify-self: center; width: min(300px, 100%); }
+  .feature { grid-template-columns: minmax(0, 1fr); } .feature__img { padding-top: var(--space-lg); } .feature__text { padding: var(--space-lg); }
+}
+@media (hover: none) { .feature:hover, .thumb:hover { transform: none; box-shadow: none; } .thumb[aria-pressed="true"] { transform: scale(1.08); box-shadow: 0 0 0 2px var(--label); } }

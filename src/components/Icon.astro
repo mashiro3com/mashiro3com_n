@@ -1,0 +1,8 @@
+---
+// Lucide のアイコン。名前は https://lucide.dev/icons
+import { iconBody, type IconName } from "../icons";
+export type { IconName };
+interface Props { name: IconName; size?: number; class?: string }
+const { name, size = 24, class: cls } = Astro.props;
+---
+<svg class:list={["icon", `lucide-${name}`, cls]} width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" focusable="false" set:html={iconBody(name)} />

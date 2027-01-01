@@ -1,0 +1,51 @@
+/* 自動で作られた配色。作り直すときは: bun <kit>/scripts/theme.ts apply <名前> <このプロジェクト> */
+/* pop */
+[data-accent="pop"] { --r: 1; }
+[data-style="web"][data-accent="pop"] { --accent: light-dark(#b8256f, #f783ac); --accent-fill: #d12f7a; --on-accent: #ffffff; }
+:is([data-style="app"], [data-style="installer"])[data-accent="pop"] { --bg: light-dark(#fff7fb, #150e1a); --bg-2: light-dark(#ffffff, #1e1526); --bg-3: light-dark(#f6e9f4, #2a1e35); --label: light-dark(#2b1a33, #f6ecf8); --label-2: light-dark(#75647d, #a897b4); --label-3: light-dark(#675470, #bcadc7); --sep: light-dark(#ebd9ee, #33263f); --accent: light-dark(#d12f7a, #f06bb8); --accent-fill: light-dark(#d12f7a, #f06bb8); --on-accent: light-dark(#ffffff, #2a0f1e); }
+[data-style="game"][data-accent="pop"] { --hot: #ff5fae; --sub: #b79cff; --point: #6ccbf6; --ink: #1a111f; --plate: #1b1322; --plate-2: #241a2e; --panel: #120a1c; --bg-deep: #1a0f22; --bg: #0c0710; --bg-2: #1b1322; --bg-3: #2a2034; --label-2: #cdbfe0; --label-3: #cdbfe0; --sep: #4a3a57; --accent: #ff7dbd; --accent-fill: #ff5fae; --on-accent: #1a111f; }
+/* sky */
+[data-accent="sky"] { --r: 1; }
+[data-style="web"][data-accent="sky"] { --accent: light-dark(#0b6699, #6ccbf6); --accent-fill: #0875ac; --on-accent: #ffffff; }
+:is([data-style="app"], [data-style="installer"])[data-accent="sky"] { --bg: light-dark(#f6fbff, #0f1419); --bg-2: light-dark(#ffffff, #161d25); --bg-3: light-dark(#e6f2fb, #1f2a35); --label: light-dark(#16212b, #e8f1f8); --label-2: light-dark(#5c6e7c, #93a4b3); --label-3: light-dark(#4d5f6d, #a9b8c5); --sep: light-dark(#cfe3f0, #26323d); --accent: light-dark(#0b76ad, #6ccbf6); --accent-fill: light-dark(#0b76ad, #6ccbf6); --on-accent: light-dark(#ffffff, #0b2230); }
+[data-style="game"][data-accent="sky"] { --hot: #6ccbf6; --sub: #b79cff; --point: #7ee8c0; --ink: #1a111f; --plate: #1b1322; --plate-2: #241a2e; --panel: #120a1c; --bg-deep: #1a0f22; --bg: #0c0710; --bg-2: #1b1322; --bg-3: #2a2034; --label-2: #cdbfe0; --label-3: #cdbfe0; --sep: #4a3a57; --accent: #8ad6fa; --accent-fill: #6ccbf6; --on-accent: #1a111f; }
+/* blue */
+[data-accent="blue"] { --r: 1; }
+[data-style="web"][data-accent="blue"] { --accent: light-dark(#0066cc, #2997ff); --accent-fill: #0071e3; --on-accent: #ffffff; }
+:is([data-style="app"], [data-style="installer"])[data-accent="blue"] { --bg: light-dark(#f5f5f7, #000000); --bg-2: light-dark(#ffffff, #161617); --bg-3: light-dark(#e8e8ed, #2a2a2d); --label: light-dark(#1d1d1f, #f5f5f7); --label-2: light-dark(#6a6a6f, #a1a1a6); --label-3: light-dark(#515154, #b6b6bb); --sep: light-dark(#d2d2d7, #424245); --accent: light-dark(#0066cc, #2997ff); --accent-fill: light-dark(#0066cc, #2997ff); --on-accent: light-dark(#ffffff, #00172e); }
+[data-style="game"][data-accent="blue"] { --hot: #59a8fe; --sub: #b4a0fe; --point: #f6a7d7; --ink: #04172c; --plate: #0e1926; --plate-2: #122030; --panel: #050f1c; --bg-deep: #071423; --bg: #040a12; --bg-2: #0e1926; --bg-3: #18283a; --label-2: #acc0d7; --label-3: #acc0d7; --sep: #2f445c; --accent: #8dc2fe; --accent-fill: #59a8fe; --on-accent: #04172c; }
+/* cherry */
+[data-accent="cherry"] { --r: 1; }
+[data-style="web"][data-accent="cherry"] { --accent: light-dark(#cd1b3b, #fd7278); --accent-fill: #d52741; --on-accent: #ffffff; }
+:is([data-style="app"], [data-style="installer"])[data-accent="cherry"] { --bg: light-dark(#fef9f8, #170e0e); --bg-2: light-dark(#ffffff, #231515); --bg-3: light-dark(#fae8e7, #331f1f); --label: light-dark(#32191a, #f8eded); --label-2: light-dark(#826766, #b39291); --label-3: light-dark(#705655, #caacab); --sep: light-dark(#f0d7d6, #422828); --accent: light-dark(#d32440, #fe898c); --accent-fill: light-dark(#d32440, #fe898c); --on-accent: light-dark(#ffffff, #371113); }
+[data-style="game"][data-accent="cherry"] { --hot: #ff7077; --sub: #fc9060; --point: #dbc36d; --ink: #290b0c; --plate: #241313; --plate-2: #2e1818; --panel: #1a0809; --bg-deep: #220d0d; --bg: #110606; --bg-2: #241313; --bg-3: #381e1e; --label-2: #d7b4b3; --label-3: #d7b4b3; --sep: #5a3737; --accent: #ff9fa0; --accent-fill: #ff7077; --on-accent: #290b0c; }
+/* lavender */
+[data-accent="lavender"] { --r: 1; }
+[data-style="web"][data-accent="lavender"] { --accent: light-dark(#7251d2, #a591fe); --accent-fill: #7858d9; --on-accent: #ffffff; }
+:is([data-style="app"], [data-style="installer"])[data-accent="lavender"] { --bg: light-dark(#faf9fe, #100f17); --bg-2: light-dark(#ffffff, #191823); --bg-3: light-dark(#ecebfa, #252334); --label: light-dark(#221e33, #f0eff8); --label-2: light-dark(#6e6b82, #9b98b3); --label-3: light-dark(#5d5a70, #b4b1ca); --sep: light-dark(#dddbf0, #302d42); --accent: light-dark(#7857d9, #b1a1fe); --accent-fill: light-dark(#7857d9, #b1a1fe); --on-accent: light-dark(#ffffff, #201939); }
+[data-style="game"][data-accent="lavender"] { --hot: #a691fe; --sub: #f387c6; --point: #ffac97; --ink: #16112b; --plate: #181625; --plate-2: #1f1c2f; --panel: #0e0c1b; --bg-deep: #141123; --bg: #090812; --bg-2: #181625; --bg-3: #262339; --label-2: #bdbad6; --label-3: #bdbad6; --sep: #423e5b; --accent: #bdb2fe; --accent-fill: #a691fe; --on-accent: #16112b; }
+/* lemon */
+[data-accent="lemon"] { --r: 1; }
+[data-style="web"][data-accent="lemon"] { --accent: light-dark(#846404, #d9a400); --accent-fill: #8e6902; --on-accent: #ffffff; }
+:is([data-style="app"], [data-style="installer"])[data-accent="lemon"] { --bg: light-dark(#fdfaf4, #141008); --bg-2: light-dark(#ffffff, #1e190d); --bg-3: light-dark(#f3ecde, #2c2412); --label: light-dark(#2a2009, #f4f0e7); --label-2: light-dark(#786d58, #a79a80); --label-3: light-dark(#675c47, #beb39b); --sep: light-dark(#e6ddca, #392f19); --accent: light-dark(#8f6b05, #dda810); --accent-fill: light-dark(#8f6b05, #dda810); --on-accent: light-dark(#ffffff, #2a1d00); }
+[data-style="game"][data-accent="lemon"] { --hot: #d9a400; --sub: #f99449; --point: #cfc871; --ink: #1f1400; --plate: #1f1707; --plate-2: #271e09; --panel: #150d01; --bg-deep: #1b1201; --bg: #0d0802; --bg-2: #1f1707; --bg-3: #2f250e; --label-2: #cabca1; --label-3: #cabca1; --sep: #4f4022; --accent: #eab52b; --accent-fill: #d9a400; --on-accent: #1f1400; }
+/* matcha */
+[data-accent="matcha"] { --r: 1; }
+[data-style="web"][data-accent="matcha"] { --accent: light-dark(#4b7500, #86b64d); --accent-fill: #507b03; --on-accent: #ffffff; }
+:is([data-style="app"], [data-style="installer"])[data-accent="matcha"] { --bg: light-dark(#f8fbf6, #0e120a); --bg-2: light-dark(#ffffff, #161c11); --bg-3: light-dark(#e8f0e2, #202818); --label: light-dark(#1b2510, #edf2e9); --label-2: light-dark(#68735e, #93a187); --label-3: light-dark(#57624d, #adb9a2); --sep: light-dark(#d8e2cf, #2a3420); --accent: light-dark(#517c01, #93c35a); --accent-fill: light-dark(#517c01, #93c35a); --on-accent: light-dark(#ffffff, #162402); }
+[data-style="game"][data-accent="matcha"] { --hot: #86b64d; --sub: #cfae48; --point: #9dd693; --ink: #0e1a01; --plate: #141b0c; --plate-2: #1a2310; --panel: #0a1103; --bg-deep: #0e1705; --bg: #060b03; --bg-2: #141b0c; --bg-3: #202a15; --label-2: #b5c3a8; --label-3: #b5c3a8; --sep: #3a482b; --accent: #9fd067; --accent-fill: #86b64d; --on-accent: #0e1a01; }
+/* mint */
+[data-accent="mint"] { --r: 1; }
+[data-style="web"][data-accent="mint"] { --accent: light-dark(#02785e, #38be99); --accent-fill: #027e63; --on-accent: #ffffff; }
+:is([data-style="app"], [data-style="installer"])[data-accent="mint"] { --bg: light-dark(#f5fcf9, #09130f); --bg-2: light-dark(#ffffff, #0f1d18); --bg-3: light-dark(#e0f1eb, #142a23); --label: light-dark(#09281f, #e9f3ef); --label-2: light-dark(#5b766c, #83a498); --label-3: light-dark(#4a645b, #9fbcb1); --sep: light-dark(#cde4db, #1b372d); --accent: light-dark(#027f63, #49cba5); --accent-fill: light-dark(#027f63, #49cba5); --on-accent: light-dark(#ffffff, #00261c); }
+[data-style="game"][data-accent="mint"] { --hot: #38be99; --sub: #6ab7fe; --point: #ccb6fe; --ink: #001c13; --plate: #081d16; --plate-2: #0a251d; --panel: #00130c; --bg-deep: #011911; --bg: #020c08; --bg-2: #081d16; --bg-3: #0f2d23; --label-2: #a5c7ba; --label-3: #a5c7ba; --sep: #244b3e; --accent: #58d8b2; --accent-fill: #38be99; --on-accent: #001c13; }
+/* mono */
+[data-accent="mono"] { --r: 0.5; }
+[data-style="web"][data-accent="mono"] { --accent: light-dark(#3a3a40, #dddde4); --accent-fill: #47474d; --on-accent: #ffffff; }
+:is([data-style="app"], [data-style="installer"])[data-accent="mono"] { --bg: light-dark(#fafafb, #101011); --bg-2: light-dark(#ffffff, #19191b); --bg-3: light-dark(#ececef, #252527); --label: light-dark(#212124, #f0f0f1); --label-2: light-dark(#6e6e71, #9b9b9e); --label-3: light-dark(#5d5d60, #b4b4b7); --sep: light-dark(#dddee1, #303033); --accent: light-dark(#3a3a40, #e4e4eb); --accent-fill: light-dark(#3a3a40, #e4e4eb); --on-accent: light-dark(#ffffff, #1f1f1f); }
+[data-style="game"][data-accent="mono"] { --hot: #cdcdd4; --sub: #b0b0b8; --point: #c8c2c6; --ink: #161619; --plate: #18181a; --plate-2: #1f1f22; --panel: #0e0e10; --bg-deep: #131316; --bg: #09090a; --bg-2: #18181a; --bg-3: #262629; --label-2: #bdbdc0; --label-3: #bdbdc0; --sep: #424246; --accent: #bdbdc4; --accent-fill: #cdcdd4; --on-accent: #161619; }
+/* sunset */
+[data-accent="sunset"] { --r: 1; }
+[data-style="web"][data-accent="sunset"] { --accent: light-dark(#b74302, #fa7a46); --accent-fill: #c14700; --on-accent: #ffffff; }
+:is([data-style="app"], [data-style="installer"])[data-accent="sunset"] { --bg: light-dark(#fef9f7, #170e0b); --bg-2: light-dark(#ffffff, #221611); --bg-3: light-dark(#f9e9e3, #332019); --label: light-dark(#321b12, #f8eeea); --label-2: light-dark(#81685f, #b29488); --label-3: light-dark(#6f574e, #c9ada3); --sep: light-dark(#efd8d0, #412a21); --accent: light-dark(#c24700, #fe8e62); --accent-fill: light-dark(#c24700, #fe8e62); --on-accent: light-dark(#ffffff, #361406); }
+[data-style="game"][data-accent="sunset"] { --hot: #fb7a44; --sub: #fb85b2; --point: #feae87; --ink: #280d03; --plate: #24140d; --plate-2: #2e1911; --panel: #1a0904; --bg-deep: #210e07; --bg: #110604; --bg-2: #24140d; --bg-3: #372017; --label-2: #d5b6aa; --label-3: #d5b6aa; --sep: #59392d; --accent: #ffa380; --accent-fill: #fb7a44; --on-accent: #280d03; }

@@ -1,11 +1,17 @@
 ---
 import { Image } from "astro:assets";
 import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
 import { characters, services, serviceKinds, socials, ids, DISCORD } from "../data/site";
 import noaOg from "../assets/noa/og.jpg";
-const NOA = "https://noa.mashiro3.com/";
-const arrow = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>`;
-const check = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg>`;
+import m3Og from "../assets/m3design/og.png";
+// 大きなカード (キットの .feature)。代表的なプロジェクトだけ
+const features = [
+  { key: "noa", href: "https://noa.mashiro3.com/", img: noaOg, alt: "Project NØA のキービジュアル。ピンクのロゴと、黒髪にピンクのメッシュの少女",
+    eyebrow: "Project NØA", title: ["NØAに、", "会いにいく。"], chips: ["Game", "3D Model", "Music", "Illust"] },
+  { key: "m3", href: "https://ui.mashiro3.com/", img: m3Og, alt: "m3-design の紹介画像。「どこで作っても、おなじ見た目。」の見出しと、ましろ㌠のちびキャラクター",
+    eyebrow: "m3-design", title: ["写して使える、", "UI キット。"], chips: ["Web", "App", "Game", "MCP"] },
+];
 ---
 <Base>
   <section class="hero">
@@ -20,19 +26,19 @@ const check = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" strok
         <p class="lead hero__fade" style="--i:1">ゲーム、開発、会計。</p>
         <div class="btns hero__fade" style="--i:2">
           <a class="btn btn--primary" href={DISCORD} target="_blank" rel="noopener noreferrer">Discordに参加</a>
-          <a class="btn btn--ghost" href="#services">サービスを見る <Fragment set:html={`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>`} /></a>
+          <a class="btn btn--ghost" href="#services">サービスを見る<Icon name="chevron-right" size={18} /></a>
         </div>
       </div>
 
-      <div class="stage spot" id="stage" aria-roledescription="carousel" aria-label="キャラクター紹介">
-        <div class="stage__inner">
-          <div class="panels">
+      <div class="recede">
+        <div class="showcase spot" aria-roledescription="carousel" aria-label="キャラクター紹介">
+          <div class="showcase__panels">
             {characters.map((c, i) => (
-              <article class={`panel${i === 0 ? " is-active" : ""}`} aria-label={c.name}>
-                <div class="panel__img">
-                  <Image src={c.image} width={360} height={360} widths={[360, 720]} sizes="(max-width: 40rem) 300px, 360px" quality={80} alt={c.name} loading={i === 0 ? "eager" : "lazy"} fetchpriority={i === 0 ? "high" : "auto"} />
+              <article class:list={["showcase__panel", i === 0 && "is-active"]} aria-label={c.name}>
+                <div class="showcase__img">
+                  <Image src={c.image} width={360} height={360} widths={[360, 720]} sizes="(max-width: 47.5rem) 300px, 360px" quality={80} alt={c.name} loading={i === 0 ? "eager" : "lazy"} fetchpriority={i === 0 ? "high" : "auto"} />
                 </div>
-                <div class="panel__info">
+                <div class="showcase__info">
                   <span class="tag">{c.group}</span>
                   <h2>{c.name}</h2>
                   <span class="label">{c.role}</span>
@@ -44,18 +50,18 @@ const check = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" strok
               </article>
             ))}
           </div>
-          <div class="stage__bar">
-            <div class="thumbs" role="group" aria-label="キャラクターを選ぶ" hidden>
+          <div class="showcase__bar">
+            <div class="thumbs" role="group" aria-label="キャラクターを選ぶ">
               {characters.map((c, i) => (
-                <button class="thumb" type="button" aria-label={c.name} aria-pressed={i === 0 ? "true" : "false"} data-i={i}>
+                <button class="thumb" type="button" aria-label={c.name} aria-pressed={i === 0 ? "true" : "false"}>
                   <Image src={c.image} width={104} height={104} quality={60} alt="" loading="lazy" />
                 </button>
               ))}
             </div>
-            <button class="stage__play" type="button" aria-label="自動再生を一時停止">
+            <button class="showcase__play" type="button" aria-label="自動で切り替えるのを止める" aria-pressed="false">
               <svg class="ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" /></svg>
-              <svg class="i-pause" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
-              <svg class="i-play" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+              <Icon name="pause" size={16} class="i-pause" />
+              <Icon name="play" size={16} class="i-play" />
             </button>
           </div>
         </div>
@@ -63,50 +69,47 @@ const check = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" strok
     </div>
   </section>
 
-  <section class="sec" id="noa">
-    <div class="container">
-      <a class="noa" href={NOA} target="_blank" rel="noopener noreferrer" data-reveal>
-        <div class="noa__img">
-          <Image src={noaOg} widths={[600, 1200]} sizes="(max-width: 60rem) 100vw, 700px" quality={80} alt="Project NØA のキービジュアル。ピンクのロゴと、黒髪にピンクのメッシュの少女" loading="lazy" />
-        </div>
-        <div class="noa__text">
-          <p class="noa__eyebrow">Project NØA</p>
-          <h2>NØAに、<br />会いにいく。</h2>
-          <ul class="noa__chips" aria-label="配布しているもの">
-            <li>Game</li><li>3D Model</li><li>Music</li><li>Illust</li>
-          </ul>
-          <span class="noa__go">noa.mashiro3.com <Fragment set:html={`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>`} /></span>
-        </div>
-      </a>
+  <section class="sec" id="projects">
+    <div class="container features">
+      {features.map((f) => (
+        <a class:list={["feature", "feature--cover", `feature--${f.key}`]} href={f.href} target="_blank" rel="noopener noreferrer" data-reveal>
+          <div class="feature__img">
+            <Image src={f.img} widths={[600, 1200]} sizes="(max-width: 47.5rem) 100vw, 700px" quality={80} alt={f.alt} loading="lazy" />
+          </div>
+          <div class="feature__text">
+            <p class="feature__eyebrow">{f.eyebrow}</p>
+            <h2>{f.title[0]}<br />{f.title[1]}</h2>
+            <ul class="feature__chips" aria-label="できること">{f.chips.map((c) => <li>{c}</li>)}</ul>
+            <span class="feature__go">{new URL(f.href).host}<Icon name="chevron-right" size={18} /></span>
+          </div>
+        </a>
+      ))}
     </div>
   </section>
 
   <section class="sec" id="services">
-    <div class="container">
-      <div class="services">
-        <div class="head" data-reveal>
-          <p class="eyebrow">Services</p>
-          <h2>つくって、<br />動かしているもの。</h2>
-          <p class="lead">運営・開発しているゲーム、Webサービス、ソフトウェア、ツール。</p>
-          <div><a class="btn btn--ghost" href="/archive" style="padding-left:0">Archive をひらく <Fragment set:html={`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>`} /></a></div>
+    <div class="container split">
+      <div class="head" data-reveal>
+        <p class="eyebrow">Services</p>
+        <h2>つくって、<br />動かしているもの。</h2>
+        <p class="lead">運営・開発しているゲーム、Webサービス、ソフトウェア、ツール。</p>
+        <div><a class="btn btn--ghost" href="/archive" style="padding-inline-start:0">Archive をひらく<Icon name="chevron-right" size={18} /></a></div>
+      </div>
+      <div data-reveal style="--i:1">
+        <div class="filter seg" role="group" aria-label="カテゴリで絞り込む" data-filter-for="service-rows">
+          {serviceKinds.map((k, i) => (<button type="button" data-filter={k} aria-pressed={i === 0 ? "true" : "false"}>{k}</button>))}
         </div>
-        <div data-reveal style="--i:1">
-          <div class="filter seg" role="group" aria-label="カテゴリで絞り込む" hidden>
-            {serviceKinds.map((k, i) => (<button type="button" data-filter={k} aria-pressed={i === 0 ? "true" : "false"}>{k}</button>))}
-          </div>
-          <ul class="rows">
-            {services.map((s) => (
-              <li data-kind={s.kind}>
-                <a class="row" href={s.href} target="_blank" rel="noopener noreferrer">
-                  <span class="tag">{s.kind}</span>
-                  <div class="row__main"><h3>{s.name}</h3><p>{s.text}</p></div>
-                  <span class="row__host">{new URL(s.href).host}</span>
-                  <span class="row__arrow" set:html={arrow} />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <ul class="rows" id="service-rows">
+          {services.map((s) => (
+            <li data-kind={s.kind}>
+              <a class="row" href={s.href} target="_blank" rel="noopener noreferrer">
+                <div class="row__main"><h3>{s.name}</h3><p>{s.text}</p></div>
+                <span class="row__meta">{new URL(s.href).host}</span>
+                <Icon name="arrow-up-right" size={20} class="row__arrow" />
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   </section>
@@ -121,8 +124,8 @@ const check = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" strok
       <ul class="grid3" data-stagger>
         {socials.map((s) => (
           <li>
-            <a class="link tile spot" href={s.href} target="_blank" rel="noopener noreferrer">
-              <div class="link__top"><h3>{s.name}</h3><span class="link__go" set:html={arrow} /></div>
+            <a class="card tile spot" href={s.href} target="_blank" rel="noopener noreferrer">
+              <div class="card__top"><h3>{s.name}</h3><span class="card__go"><Icon name="arrow-up-right" size={18} /></span></div>
               <span class="label">{s.id}</span>
             </a>
           </li>
@@ -132,7 +135,7 @@ const check = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" strok
         {ids.map((i) => (
           <button class="btn btn--sm" type="button" data-copy={i.value} data-label={i.name}>
             <span class="copy__idle">{i.name}：{i.value}</span>
-            <span class="copy__done"><Fragment set:html={check} />コピーしました</span>
+            <span class="copy__done"><Icon name="check" size={16} />コピーしました</span>
           </button>
         ))}
       </div>
@@ -141,90 +144,27 @@ const check = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" strok
   </section>
 
   <section class="sec">
-    <div class="container">
-      <div class="bento2" data-stagger>
-        <a class="big big--board spot" href="/web3">
-          <span class="label">Web3</span>
-          <strong>mashiro3.brave</strong>
-          <p>ドメインと、デジタル記念品トークン MSR3 のご紹介。</p>
-        </a>
-        <a class="big big--heisei spot" href="/heisei/">
-          <span class="label">Timemachine</span>
-          <strong>平成38年へ</strong>
-          <p>？？？</p>
-        </a>
-      </div>
+    <div class="container bento" data-stagger>
+      <a class="big big--sheen spot" href="/web3">
+        <span class="label">Web3</span>
+        <strong>mashiro3.brave</strong>
+        <p>ドメインと、デジタル記念品トークン MSR3 のご紹介。</p>
+      </a>
+      <a class="big big--tilt spot" href="/heisei/">
+        <span class="label">Timemachine</span>
+        <strong>平成38年へ</strong>
+        <p>？？？</p>
+      </a>
     </div>
   </section>
 
   <script>
-    // services filter: one category is always selected; rows of the new category step in
-    const filter = document.querySelector<HTMLElement>(".filter");
-    if (filter) {
-      filter.hidden = false;
-      const items = [...document.querySelectorAll<HTMLElement>("[data-kind]")];
-      const buttons = [...filter.querySelectorAll<HTMLButtonElement>("[data-filter]")];
-      const select = (b: HTMLButtonElement, animate = true) => {
-        buttons.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-        let n = 0;
-        items.forEach((li) => {
-          const on = li.dataset.kind === b.dataset.filter;
-          li.hidden = !on;
-          li.classList.remove("is-shown");
-          if (on && animate) { li.style.setProperty("--i", String(Math.min(n++, 8))); void li.offsetWidth; li.classList.add("is-shown"); }
-        });
-      };
-      buttons.forEach((b) => b.addEventListener("click", () => select(b)));
-      select(buttons[0], false);
-    }
-
-    // character stage: autoplay with a ring timer, pause button, hover/focus holds, off for reduced motion
-    const stage = document.getElementById("stage");
-    if (stage) {
-      const panels = [...stage.querySelectorAll<HTMLElement>(".panel")];
-      const thumbs = [...stage.querySelectorAll<HTMLButtonElement>(".thumb")];
-      const thumbBox = stage.querySelector<HTMLElement>(".thumbs")!;
-      const playBtn = stage.querySelector<HTMLButtonElement>(".stage__play")!;
-      const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      let cur = 0;
-      let timer: number | undefined;
-      let stopped = reduce;
-      stage.classList.add("is-js");
-      thumbBox.hidden = false;
-      if (!reduce) stage.classList.add("is-auto");
-
-      const show = (n: number) => {
-        cur = (n + panels.length) % panels.length;
-        panels.forEach((p, i) => { p.classList.toggle("is-active", i === cur); p.inert = i !== cur; });
-        thumbs.forEach((t, i) => t.setAttribute("aria-pressed", String(i === cur)));
-      };
-      const play = () => {
-        window.clearTimeout(timer);
-        stage.classList.remove("is-playing", "is-paused");
-        if (stopped) return;
-        void stage.offsetWidth; // restart the ring
-        stage.classList.add("is-playing");
-        timer = window.setTimeout(() => { show(cur + 1); play(); }, 5000);
-      };
-      const hold = () => { if (stopped) return; window.clearTimeout(timer); stage.classList.add("is-paused"); };
-
-      playBtn.addEventListener("click", () => {
-        stopped = !stopped;
-        stage.classList.toggle("is-stopped", stopped);
-        playBtn.setAttribute("aria-label", stopped ? "自動再生を再開" : "自動再生を一時停止");
-        if (!stopped) play(); else { window.clearTimeout(timer); stage.classList.remove("is-playing", "is-paused"); }
-      });
-      thumbs.forEach((t, i) => t.addEventListener("click", () => { show(i); play(); }));
-      thumbBox.addEventListener("keydown", (e) => {
-        if (e.key === "ArrowRight") { show(cur + 1); thumbs[cur].focus(); play(); }
-        if (e.key === "ArrowLeft") { show(cur - 1); thumbs[cur].focus(); play(); }
-      });
-      stage.addEventListener("pointerenter", hold);
-      stage.addEventListener("pointerleave", play);
-      stage.addEventListener("focusin", hold);
-      stage.addEventListener("focusout", play);
-      show(0);
-      play();
-    }
+    // 絞り込みは、最初に選ばれている Tools から (行の切り替えはキットの motion.ts)
+    requestAnimationFrame(() => document.querySelector<HTMLButtonElement>("[data-filter-for] [aria-pressed=\"true\"]")?.click());
+    // コピーしたことを、読み上げにも伝える (見た目のチェックはキットの motion.ts)
+    const status = document.querySelector<HTMLElement>(".copy-status");
+    document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((b) =>
+      b.addEventListener("click", () => { if (status) status.textContent = `${b.dataset.label} をコピーしました`; }),
+    );
   </script>
 </Base>

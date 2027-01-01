@@ -7,6 +7,7 @@
       "dependencies": {
         "@astrojs/sitemap": "^3.7.7",
         "astro": "^5.16.0",
+        "lucide-static": "^1.98.0",
         "sharp": "^0.34.0",
       },
       "devDependencies": {
@@ -423,6 +424,8 @@
     "longest-streak": ["longest-streak@3.1.0", "", {}, "sha512-9Ri+o0JYgehTaVBBDoMqIl8GXtbWg711O3srftcHhZ0dqnETqLaoIK0x17fUw9rFSlK/0NlsKe0Ahhyl5pXE2g=="],
 
     "lru-cache": ["lru-cache@11.5.4", "", {}, "sha512-B8nJCTi8JuSaDBg0tBdnImV6j5O2CXaqKfdj24ZTCFbyivN8KZ2Z+RL3aHjwJAfLutD9cNnObG4SIgW4gMufiw=="],
+
+    "lucide-static": ["lucide-static@1.98.0", "", {}, "sha512-YNi1OLXN9j9iYeM/m+FjxvgR/JAij/WTh6VSvyer1ELrvx3bNG+FzeRrqzDLucpE+2k5MLRY5e14YeUK9jtvAg=="],
 
     "magic-string": ["magic-string@0.30.21", "", { "dependencies": { "@jridgewell/sourcemap-codec": "^1.5.5" } }, "sha512-vd2F4YUyEXKGcLHoq+TEyCjxueSeHnFxyyjNp80yg0XV4vUhnDer/lvvlqM/arB5bXQN5K2/3oinyCRyx8T2CQ=="],
 

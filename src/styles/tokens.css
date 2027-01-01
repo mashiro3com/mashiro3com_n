@@ -1,75 +1,49 @@
-@font-face { font-family: "LINE Seed JP"; font-weight: 400; font-style: normal; font-display: swap; src: url("./fonts/LINESeedJP-Rg.woff2") format("woff2"); }
-@font-face { font-family: "LINE Seed JP"; font-weight: 700; font-style: normal; font-display: swap; src: url("./fonts/LINESeedJP-Bd.woff2") format("woff2"); }
-
-/* Apple-style tokens: white light mode, true-black dark mode, one blue accent.
-   Motion is named by job (motion-system): feedback / change / arrival / emphasis. */
+/* Web のトークン。ライトは白、ダークは真っ黒、アクセントは 1 色だけ。
+   色は light-dark(ライト, ダーク) で 1 か所に書く。切り替えは color-scheme (OS の設定、または <html data-theme>)。
+   動きは「役割」で名付ける: feedback (押した) / change (切り替わった) / arrival (現れた) / emphasis (ヒーローで 1 回)。 */
 :root {
   color-scheme: light dark;
-  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
-  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1.0625rem; --text-lg: 1.25rem; --text-xl: 1.5rem; --text-2xl: 2rem; --text-3xl: 2.5rem;
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px;
+  --text-2xs: 0.6875rem; --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1.0625rem; --text-lg: 1.25rem; --text-xl: 1.5rem; --text-2xl: 2rem; --text-3xl: 2.5rem;
   --text-display: clamp(2.75rem, 6vw + 1rem, 6rem);
   --text-section: clamp(2rem, 3vw + 1rem, 3.5rem);
   --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem);
   --text-lead: clamp(1.125rem, 0.5vw + 1rem, 1.5rem);
+  --tracking-display: -0.02em;
 
-  /* motion */
   --ease-apple: cubic-bezier(0.32, 0.72, 0, 1);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --spring: linear(0, 0.006, 0.025 2.8%, 0.101 6.1%, 0.539 18.9%, 0.721 25.3%, 0.849 31.5%, 0.937 38.1%, 0.968 41.8%, 0.991 45.7%, 1.006 50.1%, 1.015 55%, 1.017 63.9%, 1.001);
-  --m-feedback: 160ms;  /* press, hover, toggle */
-  --m-change: 320ms;    /* swaps in place, segmented thumb */
-  --m-arrival: 800ms;   /* sections and cards entering */
-  --m-emphasis: 1100ms; /* the hero, once */
-  --m-stagger: 70ms;
+  --m-feedback: 160ms; --m-change: 320ms; --m-arrival: 800ms; --m-emphasis: 1100ms; --m-stagger: 70ms;
 
   --container: 1200px; --gutter: 48px; --gap-columns: 20px; --section-gap: 120px;
-  --z-raised: 10; --z-sticky-nav: 300;
+  --nav-h: calc(60px + env(safe-area-inset-top)); --tab-h: 64px;
+  --z-raised: 10; --z-nav: 300; --z-skip: 1000;
+  --font: "LINE Seed JP", -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
-  --bg: #ffffff;
-  --bg-2: #f5f5f7;
-  --bg-3: #e8e8ed;
-  --label: #1d1d1f;
-  --label-2: #6e6e73;
-  --sep: #d2d2d7;
-  --accent: #0066cc;
+  /* 面と文字 */
+  --bg: light-dark(#ffffff, #000000);
+  --bg-2: light-dark(#f5f5f7, #161617);
+  --bg-3: light-dark(#e8e8ed, #2a2a2d);
+  --label: light-dark(#1d1d1f, #f5f5f7);
+  --label-2: light-dark(#6e6e73, #a1a1a6);
+  --label-3: light-dark(#515154, #b6b6bb); /* bg-3 の上の補足 */
+  --sep: light-dark(#d2d2d7, #424245);
+  --ok: light-dark(#1b7a3d, #69db7c);
+  --err: light-dark(#c4223b, #ff8a97);
+  --shadow-float: 0 0 0 1px light-dark(transparent, rgb(255 255 255 / 0.06)), 0 8px 28px light-dark(rgb(0 0 0 / 0.08), rgb(0 0 0 / 0.5));
+  --shadow-lift: 0 0 0 1px light-dark(transparent, rgb(255 255 255 / 0.1)), 0 18px 48px light-dark(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.6));
+
+  /* 色のテーマは themes.css (<html data-accent="テーマの名前">)。accent = 文字・線 / accent-fill = 文字を載せる塗り */
+  --accent: light-dark(#0066cc, #2997ff);
   --accent-fill: #0071e3;
   --on-accent: #ffffff;
-  --board: #1d1d1f;
-  --board-type: #f5f5f7;
-  --glass: rgb(255 255 255 / 0.72);
-  --glow: rgb(0 113 227 / 0.10);
-  --shadow-float: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 28px rgb(0 0 0 / 0.08);
-  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.05), 0 18px 48px rgb(0 0 0 / 0.12);
-  --color-focus: #0071e3;
-
-  --font-display: "LINE Seed JP", -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
-  --font-body: var(--font-display);
-  --radius-xl: 32px; --radius-card: 22px; --radius-input: 12px; --radius-pill: 999px;
-  --tracking-display: -0.02em;
 }
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --bg: #000000; --bg-2: #161617; --bg-3: #2a2a2d;
-    --label: #f5f5f7; --label-2: #a1a1a6; --sep: #424245;
-    --accent: #2997ff; --accent-fill: #0071e3; --on-accent: #ffffff;
-    --board: #1d1d1f; --board-type: #f5f5f7;
-    --glass: rgb(22 22 23 / 0.72); --glow: rgb(41 151 255 / 0.16);
-    --shadow-float: 0 0 0 1px rgb(255 255 255 / 0.06), 0 8px 28px rgb(0 0 0 / 0.5);
-    --shadow-lift: 0 0 0 1px rgb(255 255 255 / 0.1), 0 18px 48px rgb(0 0 0 / 0.6);
-    --color-focus: #2997ff;
-  }
-}
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #000000; --bg-2: #161617; --bg-3: #2a2a2d;
-  --label: #f5f5f7; --label-2: #a1a1a6; --sep: #424245;
-  --accent: #2997ff; --accent-fill: #0071e3; --on-accent: #ffffff;
-  --board: #1d1d1f; --board-type: #f5f5f7;
-  --glass: rgb(22 22 23 / 0.72); --glow: rgb(41 151 255 / 0.16);
-  --shadow-float: 0 0 0 1px rgb(255 255 255 / 0.06), 0 8px 28px rgb(0 0 0 / 0.5);
-  --shadow-lift: 0 0 0 1px rgb(255 255 255 / 0.1), 0 18px 48px rgb(0 0 0 / 0.6);
-  --color-focus: #2997ff;
-}
+/* 角の丸み。--r はテーマが決める (1 = ふつう、0 = 四角) */
+:root, [data-style] { --radius-xl: calc(32px * var(--r, 1)); --radius-card: calc(22px * var(--r, 1)); --radius-input: calc(12px * var(--r, 1)); --radius-pill: calc(999px * var(--r, 1)); --glow: color-mix(in srgb, var(--accent-fill) 12%, transparent); }
 :root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+:root:has(.nav--float) { --nav-h: 72px; }
+@media (max-width: 60rem) { :root { --gutter: 24px; --section-gap: 96px; } }
+@media (max-width: 40rem) { :root { --gutter: 20px; --section-gap: 72px; --gap-columns: 12px; } }
