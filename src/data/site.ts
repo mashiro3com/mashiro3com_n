@@ -109,7 +109,6 @@ export const services: { name: string; kind: ServiceKind; href: string; text: st
   { name: "Minecraft ましろ鯖", text: "Discord から参加できる Minecraft サーバー。", kind: "Game", href: "https://minecraft.mashiro3.com" },
   { name: "LoL スキンビュアー", text: "League of Legends のスキンを見られるビュアー。", kind: "Game", href: "https://leagueskins.mashiro3.com" },
   { name: "Morse Code Typer", text: "モールス信号を打って遊ぶタイピングゲーム。", kind: "Game", href: "https://morse.mashiro3.com" },
-  { name: "Sharkey", text: "ましろ㌠のSNSサーバー（Misskey 系）。", kind: "Web service", href: "https://s.mashiro3.com" },
   { name: "量子コンピュータ入門", text: "量子コンピュータのしくみを学べる入門サイト。", kind: "Web service", href: "https://quantum.mashiro3.com" },
   { name: "kawaiiplayer2", text: "音楽も動画も、かわいくて軽いプレイヤー。", kind: "Software", href: "https://kawaiiplayer2.mashiro3.com/" },
   { name: "kawaiicodeeditor", text: "かわいくて軽い、AI チャットつきのコードエディタ。", kind: "Software", href: "https://kawaiicodeeditor.mashiro3.com/" },
@@ -129,7 +128,7 @@ export const socials = [
   { name: "Twitch", id: "mashiro3com", href: "https://www.twitch.tv/mashiro3com" },
   { name: "Steam", id: "mashirovoc", href: "https://steamcommunity.com/id/mashirovoc/" },
   { name: "GitHub", id: "mashiro3com", href: "https://github.com/mashiro3com" },
-  { name: "Sharkey", id: "@mashirovoc", href: "https://s.mashiro3.com/@mashirovoc" },
+  { name: "YouTube", id: "@mashiro3com", href: "https://www.youtube.com/@mashiro3com" },
 ];
 
 export const ids = [
